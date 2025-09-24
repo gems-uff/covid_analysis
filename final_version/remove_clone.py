@@ -6,7 +6,6 @@ dir = "/repos/"
 
 repos = [
     "django/django",
-    # "pytorch/pytorch",
     "facebook/react",
     "vercel/next.js",
     "spring-projects/spring-boot",

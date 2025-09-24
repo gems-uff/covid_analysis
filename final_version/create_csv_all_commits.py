@@ -29,17 +29,22 @@ def main():
     repos = get_all_repos(repo_dir)
     all_commits = []
     for repo_name in repos:
+        print(f"Extraindo commits de {repo_name}...")
         repo_path = os.path.join(repo_dir, repo_name)
         commits = extract_commits(repo_path, repo_name)
         all_commits.extend(commits)
-        print(f"Extracted {len(commits)} commits from {repo_name}")
+        print(f"Commits extraídos: {len(commits)}")
+        print("-" * 40)
 
     with open('all_commits.csv', 'w', newline='', encoding='utf-8') as csvfile:
         writer = csv.writer(csvfile)
         writer.writerow(['repository', 'commit_date', 'author_email', 'author_name', 'is_merge'])
+        repos = []
         for row in all_commits:
             writer.writerow(row)
-            print(f"Wrote commit from {row[0]} to CSV")
+            if row[0] not in repos:
+                print(f"Commits de {row[0]} inseridos no CSV")
+                repos.append(row[0])
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     main()
