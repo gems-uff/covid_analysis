@@ -45,7 +45,7 @@ def fazer_requisicao_com_retry(api_url, headers, payload, max_tentativas=3):
     return None
 
 def main():
-    token = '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'
+    token = ''
     headers = {'Authorization': f'token {token}'}
     api_url = 'https://api.github.com/graphql'
 
