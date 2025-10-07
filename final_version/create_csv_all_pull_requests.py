@@ -1,3 +1,4 @@
+import os
 import time
 import requests
 import csv
@@ -49,16 +50,13 @@ def main():
     headers = {'Authorization': f'token {token}'}
     api_url = 'https://api.github.com/graphql'
 
-    repos = [
-        "django/django",
-        "facebook/react",
-        "vercel/next.js",
-        "spring-projects/spring-boot",
-        "jesseduffield/lazygit",
-        "microsoft/vscode",
-        "kubernetes/kubernetes",
-        "tensorflow/tensorflow"
-        ]
+    repos = []
+
+    local_dir = os.getcwd() + dir
+    filename = local_dir + "repos.txt"
+    with open(filename, "r") as f:
+        for repo in f:
+            repos.append(repo.strip())
     
     graphql_query = """
         query GetPullRequests($owner: String!, $repo: String!, $cursor: String) {
@@ -185,6 +183,4 @@ def main():
 
 if __name__ == "__main__":
     main()
-
-
     

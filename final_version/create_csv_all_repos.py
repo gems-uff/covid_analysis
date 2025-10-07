@@ -16,7 +16,6 @@ query($cursor: String) {
         nodes {
             ... on Repository {
                 id
-                name
                 nameWithOwner
                 defaultBranchRef {
                     target {
@@ -31,7 +30,6 @@ query($cursor: String) {
                 primaryLanguage {
                     name
                 }
-                homepageUrl
                 stargazerCount
                 createdAt
                 pushedAt
@@ -39,28 +37,10 @@ query($cursor: String) {
                 issues {
                     totalCount
                 }
-                openIssues: issues(states: OPEN) {
-                    totalCount
-                }
                 pullRequests {
                     totalCount
                 }
-                openPullRequests: pullRequests(states: OPEN) {
-                    totalCount
-                }
                 hasWikiEnabled
-                languages(first: 5) {
-                    nodes {
-                        name
-                    }
-                }
-                repositoryTopics(first: 5) {
-                    nodes {
-                        topic {
-                            name
-                        }
-                    }
-                }
             }
         }
     }
@@ -68,106 +48,108 @@ query($cursor: String) {
 """
 
 def get_repos():
-        repos = []
-        cursor = None
-        page_count = 0
-        max_pages = 650
+    repos = []
+    cursor = None
+    page_count = 0
+    max_pages = 1000000
+    
+    while page_count < max_pages:
+        variables = {"cursor": cursor}
         
-        while page_count < max_pages:
-                variables = {"cursor": cursor}
-                
-                try:
-                        print(f"Processando página {page_count + 1}...")
-                        response = requests.post(URL, json={"query": QUERY, "variables": variables}, headers=HEADERS, timeout=30)
-                        data = response.json()
-                        
-                        if "errors" in data:
-                                print(f"GraphQL errors: {len(data['errors'])} erros encontrados")
-                                # Continue mesmo com alguns erros
-                                if "data" not in data or data["data"] is None:
-                                        break
-                        
-                        search_results = data["data"]["search"]
-                        found_in_page = 0
-                        
-                        for repo in search_results["nodes"]:
-                                if repo is None:
-                                        continue
-                                        
-                                commits = 0
-                                if repo.get("defaultBranchRef") and repo["defaultBranchRef"].get("target"):
-                                        commits = repo["defaultBranchRef"]["target"]["history"]["totalCount"]
-                                
-                                total_prs = repo["pullRequests"]["totalCount"]
-                                total_issues = repo["issues"]["totalCount"]
-                                
-                                if commits >= 10000 and total_prs >= 1000 and total_issues >= 100:
-                                        languages = [lang["name"] for lang in repo.get("languages", {}).get("nodes", [])]
-                                        topics = [topic["topic"]["name"] for topic in repo.get("repositoryTopics", {}).get("nodes", [])]
-                                        
-                                        repo_data = {
-                                                "id": repo["id"],
-                                                "name": repo["name"],
-                                                "nameWithOwner": repo["nameWithOwner"],
-                                                "commits": commits,
-                                                "forks": repo["forkCount"],
-                                                "mainLanguage": repo["primaryLanguage"]["name"] if repo.get("primaryLanguage") else "",
-                                                "homepage": repo.get("homepageUrl", "") or "",
-                                                "stargazers": repo["stargazerCount"],
-                                                "createdAt": repo["createdAt"],
-                                                "pushedAt": repo["pushedAt"],
-                                                "updatedAt": repo["updatedAt"],
-                                                "totalIssues": total_issues,
-                                                "openIssues": repo["openIssues"]["totalCount"],
-                                                "totalPullRequests": total_prs,
-                                                "openPullRequests": repo["openPullRequests"]["totalCount"],
-                                                "hasWiki": repo["hasWikiEnabled"],
-                                                "languages": ",".join(languages),
-                                                "topics": ",".join(topics)
-                                        }
-                                        repos.append(repo_data)
-                                        found_in_page += 1
-                                        print(f"✅ Encontrado: {repo['nameWithOwner']} (commits: {commits}, PRs: {total_prs})")
-                        
-                        print(f"Página {page_count + 1}: {found_in_page} repositórios válidos encontrados")
-                        
-                        if not search_results["pageInfo"]["hasNextPage"]:
-                                break
-                        cursor = search_results["pageInfo"]["endCursor"]
-                        page_count += 1
-                        
-                        import time
-                        time.sleep(1)
-                        
-                except Exception as e:
-                        print(f"Erro na página {page_count + 1}: {e}")
-                        break
+        print(f"Processando página {page_count + 1}...")
+        response = requests.post(URL, json={"query": QUERY, "variables": variables}, headers=HEADERS, timeout=60)
         
-        return repos
+        # Verifica headers de rate limit do GitHub
+        rate_limit_remaining = int(response.headers.get('x-ratelimit-remaining', 0))
+        rate_limit_reset = response.headers.get('x-ratelimit-reset', 0)
+        
+        print(f"Rate limit restante: {rate_limit_remaining}")
+        
+        # Se restam poucos pontos, pausa até resetar (conforme documentação GitHub)
+        if rate_limit_remaining < 100:
+            import time
+            reset_time = int(rate_limit_reset)
+            current_time = int(time.time())
+            sleep_time = max(0, reset_time - current_time + 10)
+            print(f"Poucos pontos restantes. Pausando por {sleep_time} segundos...")
+            time.sleep(sleep_time)
+        
+        data = response.json()
+        
+        if "errors" in data:
+            print(f"GraphQL errors: {len(data['errors'])} erros encontrados")
+            
+            if "data" not in data or data["data"] is None:
+                break
+        
+        search_results = data["data"]["search"]
+        found_in_page = 0
+        
+        for repo in search_results["nodes"]:
+            if repo is None:
+                continue
+                    
+            commits = 0
+            if repo.get("defaultBranchRef") and repo["defaultBranchRef"].get("target"):
+                commits = repo["defaultBranchRef"]["target"]["history"]["totalCount"]
+            
+            total_prs = repo["pullRequests"]["totalCount"]
+            total_issues = repo["issues"]["totalCount"]
+            
+            if commits >= 10000 and total_prs >= 1000 and total_issues >= 100:
+                repo_data = {
+                    "id": repo["id"],
+                    "name": repo["nameWithOwner"],
+                    "commits": commits,
+                    "forks": repo["forkCount"],
+                    "mainLanguage": repo["primaryLanguage"]["name"] if repo.get("primaryLanguage") else "",
+                    "stargazers": repo["stargazerCount"],
+                    "createdAt": repo["createdAt"],
+                    "pushedAt": repo["pushedAt"],
+                    "updatedAt": repo["updatedAt"],
+                    "totalIssues": total_issues,
+                    "totalPullRequests": total_prs,
+                    "hasWiki": repo["hasWikiEnabled"]
+                }
+                repos.append(repo_data)
+                found_in_page += 1
+                print(f"✅ Encontrado: {repo['nameWithOwner']} (commits: {commits}, PRs: {total_prs})")
+        
+        print(f"Página {page_count + 1}: {found_in_page} repositórios válidos encontrados")
+        
+        if not search_results["pageInfo"]["hasNextPage"]:
+            break
+        cursor = search_results["pageInfo"]["endCursor"]
+        page_count += 1
+        
+        # Pausa para respeitar rate limits (mínimo 1 segundo conforme documentação)
+        import time
+        time.sleep(2)  # 2 segundos para ser conservador
+    
+    return repos
 
 def save_to_files(repos):
-        local_dir = os.getcwd() + "/repos/"
+    repos_dir = os.getcwd() + "\\repos\\"
+    os.makedirs(repos_dir, exist_ok=True)
 
-        with open(local_dir + "repos.csv", "w", newline="", encoding="utf-8") as csvfile:
-                fieldnames = ["id", "name", "commits", "forks", "mainLanguage", "homepage", 
-                                         "stargazers", "createdAt", "pushedAt", "updatedAt", "totalIssues", 
-                                         "openIssues", "totalPullRequests", "openPullRequests", "hasWiki", 
-                                         "languages", "topics"]
-                writer = csv.DictWriter(csvfile, fieldnames=fieldnames)
-                writer.writeheader()
-                
-                for repo in repos:
-                        row = {k: v for k, v in repo.items() if k != "nameWithOwner"}
-                        writer.writerow(row)
+    with open(repos_dir + "repos.csv", "w", newline="", encoding="utf-8") as csvfile:
+        fieldnames = ["id", "name", "commits", "forks", "mainLanguage", 
+                    "stargazers", "createdAt", "pushedAt", "updatedAt", "totalIssues", 
+                    "totalPullRequests", "hasWiki"]
+        writer = csv.DictWriter(csvfile, fieldnames=fieldnames)
+        writer.writeheader()
+        
+        for repo in repos:
+            writer.writerow(repo)
 
-        with open(local_dir + "repos.txt", "w", encoding="utf-8") as txtfile:
-                for repo in repos:
-                        txtfile.write(repo["nameWithOwner"] + "\n")
+    with open(repos_dir + "repos.txt", "w", encoding="utf-8") as txtfile:
+        for repo in repos:
+            txtfile.write(repo["name"] + "\n")
 
 def main():
-        repos = get_repos()
-        save_to_files(repos)
-        print(f"Found {len(repos)} repositories matching criteria")
+    repos = get_repos()
+    save_to_files(repos)
+    print(f"Found {len(repos)} repositories matching criteria")
 
 if __name__ == "__main__":
     main()

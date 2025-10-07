@@ -5,16 +5,13 @@ def main():
     url = "https://github.com/"
     dir = "/repos/"
 
-    repos = [
-        "django/django",
-        "facebook/react",
-        "vercel/next.js",
-        "spring-projects/spring-boot",
-        "jesseduffield/lazygit",
-        "microsoft/vscode",
-        "kubernetes/kubernetes",
-        "tensorflow/tensorflow"
-        ]
+    repos = []
+
+    local_dir = os.getcwd() + dir
+    filename = local_dir + "repos.txt"
+    with open(filename, "r") as f:
+        for repo in f:
+            repos.append(repo.strip())
 
     for repo in repos:
         local_dir = os.getcwd() + dir + repo
