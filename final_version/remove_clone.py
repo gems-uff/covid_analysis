@@ -2,19 +2,8 @@ import os
 import shutil
 
 def main():
-    url = "https://github.com/"
     dir = "/repos/"
 
-    # repos = [
-    #     "django/django",
-    #     "facebook/react",
-    #     "vercel/next.js",
-    #     "spring-projects/spring-boot",
-    #     "jesseduffield/lazygit",
-    #     "microsoft/vscode",
-    #     "kubernetes/kubernetes",
-    #     "tensorflow/tensorflow"
-    # ]
     repos = []
 
     local_dir = os.getcwd() + dir
