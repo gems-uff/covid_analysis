@@ -164,7 +164,10 @@ def save_to_files(repos):
                 for repo in repos:
                         txtfile.write(repo["nameWithOwner"] + "\n")
 
-if __name__ == "__main__":
+def main():
         repos = get_repos()
         save_to_files(repos)
         print(f"Found {len(repos)} repositories matching criteria")
+
+if __name__ == "__main__":
+    main()

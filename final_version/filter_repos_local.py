@@ -5,24 +5,21 @@ import csv
 
 def count_commits_and_authors(repo_path):
     """Count total commits and unique authors in a git repository"""
-    try:
-        os.chdir(repo_path)
-        
-        commit_count = subprocess.check_output(
-            ['git', 'rev-list', '--all', '--count'],
-            stderr=subprocess.DEVNULL
-        ).decode().strip()
-        commit_count = int(commit_count)
-        
-        authors = subprocess.check_output(
-            ['git', 'log', '--all', '--format=%ae'],
-            stderr=subprocess.DEVNULL
-        ).decode().strip().split('\n')
-        unique_authors = len(set(authors))
-        
-        return commit_count, unique_authors
-    except:
-        return 0, 0
+    os.chdir(repo_path)
+    
+    commit_count = subprocess.check_output(
+        ['git', 'rev-list', '--all', '--count'],
+        stderr=subprocess.DEVNULL
+    ).decode().strip()
+    commit_count = int(commit_count)
+    
+    authors = subprocess.check_output(
+        ['git', 'log', '--all', '--format=%ae'],
+        stderr=subprocess.DEVNULL
+    ).decode().strip().split('\n')
+    unique_authors = len(set(authors))
+    
+    return commit_count, unique_authors
 
 def on_rm_error(func, path, exc_info):
     import stat
