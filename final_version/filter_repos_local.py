@@ -56,11 +56,11 @@ def main():
         repo_url = f"https://github.com/{repo_name}.git"
         
         if os.path.exists(repo_local_path):
-            print(f"  Repositório já existe: {repo_local_path}")
+            print(f"Repositório já existe: {repo_local_path}")
         else:
-            print(f"  Clonando {repo_url}")
+            print(f"Clonando {repo_url}")
             Repo.clone_from(repo_url, repo_local_path)
-            print("  Clone concluído!")
+            print("Clone concluído!")
         
         print(f"  Verificando critérios...")
         commits, authors = count_commits_and_authors(repo_local_path)
@@ -68,14 +68,14 @@ def main():
         os.chdir(original_cwd)
         
         if commits >= 10000 and authors >= 100:
-            print(f"  MANTIDO: {repo_name} ({commits:,} commits, {authors} autores)")
+            print(f"MANTIDO: {repo_name} ({commits:,} commits, {authors} autores)")
             valid_repos.append(repo_name)
         else:
-            print(f"  REMOVIDO: {repo_name} ({commits:,} commits, {authors} autores)")
+            print(f"REMOVIDO: {repo_name} ({commits:,} commits, {authors} autores)")
             if os.path.exists(repo_local_path):
                 shutil.rmtree(repo_local_path, onerror=on_rm_error)
-                print(f"  Repositório removido: {repo_local_path}")
-    
+                print(f"Repositório removido: {repo_local_path}")
+
     print(f"\nSalvando {len(valid_repos)} repositórios válidos...")
     with open(repos_txt_path, "w", encoding="utf-8") as f:
         for repo in valid_repos:
@@ -98,10 +98,10 @@ def main():
                 writer.writerows(existing_data)
     
     print(f"\nFiltragem concluída!")
-    print(f"   {len(valid_repos)} repositórios mantidos de {len(repo_names)} processados")
-    print(f"   Repositórios válidos salvos em: {repos_txt_path}")
+    print(f"{len(valid_repos)} repositórios mantidos de {len(repo_names)} processados")
+    print(f"Repositórios válidos salvos em: {repos_txt_path}")
     if os.path.exists(repos_csv_path):
-        print(f"   CSV atualizado: {repos_csv_path}")
+        print(f"CSV atualizado: {repos_csv_path}")
 
 if __name__ == "__main__":
     main()

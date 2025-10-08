@@ -16,7 +16,7 @@ def main():
     for repo in repos:
         local_dir = os.getcwd() + dir + repo
         repo_url = url + repo + ".git"
-        print(f"- Clonando {repo_url} para {local_dir}")
+        print(f"Clonando {repo_url} para {local_dir}")
         if os.path.exists(local_dir):
             print(f"Diretório já existe: {local_dir}, pulando clone.")
         else:
