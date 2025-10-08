@@ -2,7 +2,7 @@ import os
 import csv
 from git import Repo
 
-repo_dir = 'repos'
+
 
 def get_all_repos(repo_dir):
     return [d for d in os.listdir(repo_dir) if os.path.isdir(os.path.join(repo_dir, d))]
@@ -26,11 +26,14 @@ def extract_commits(repo_path, repo_name):
     return commits_data
 
 def main():
-    repos = get_all_repos(repo_dir)
+    repo_dir = '\\repos\\'
+    local_dir = os.getcwd() + repo_dir
+
+    repos = get_all_repos(local_dir)
     all_commits = []
     for repo_name in repos:
         print(f"Extraindo commits de {repo_name}...")
-        repo_path = os.path.join(repo_dir, repo_name)
+        repo_path = os.path.join(local_dir, repo_name)
         commits = extract_commits(repo_path, repo_name)
         all_commits.extend(commits)
         print(f"Commits extraídos: {len(commits)}")

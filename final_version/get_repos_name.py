@@ -43,17 +43,14 @@ query($cursor: String) {
 
 def make_request(cursor=None):
     variables = {"cursor": cursor}
-    try:
-        response = requests.post(
-            "https://api.github.com/graphql",
-            headers=headers,
-            json={"query": query, "variables": variables},
-            timeout=30
-        )
-        return response.json()
-    except requests.exceptions.RequestException as e:
-        print(f"Erro na requisição HTTP: {e}")
-        return {"errors": [{"message": str(e)}]}
+    
+    response = requests.post(
+        "https://api.github.com/graphql",
+        headers=headers,
+        json={"query": query, "variables": variables},
+        timeout=30
+    )
+    return response.json()
 
 valid_repos = []
 cursor = None
@@ -84,21 +81,19 @@ while has_next_page:
             prs = repo['pullRequests']['totalCount']
             issues = repo['issues']['totalCount']
             
-            # Obter commits da branch principal via GraphQL
             commits = 0
             if repo.get('defaultBranchRef') and repo['defaultBranchRef'].get('target'):
                 commits = repo['defaultBranchRef']['target']['history']['totalCount']
             
-            # Aplicar todos os filtros
             if (stars >= 5000 and 
                 prs >= 1000 and 
                 issues >= 100 and
                 commits >= 10000):
                 
                 valid_repos.append(repo['nameWithOwner'])
-                print(f"✅ Encontrado: {repo['nameWithOwner']} (stars: {stars}, PRs: {prs}, issues: {issues}, commits: {commits})")
+                print(f"Encontrado: {repo['nameWithOwner']} (stars: {stars}, PRs: {prs}, issues: {issues}, commits: {commits})")
             else:
-                print(f"❌ Rejeitado: {repo['nameWithOwner']} (stars: {stars}, PRs: {prs}, issues: {issues}, commits: {commits})")
+                print(f"Rejeitado: {repo['nameWithOwner']} (stars: {stars}, PRs: {prs}, issues: {issues}, commits: {commits})")
                     
         except (KeyError, TypeError) as e:
             print(f"Erro ao processar repositório: {e}")

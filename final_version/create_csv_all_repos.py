@@ -1,6 +1,7 @@
 import requests
 import csv
 import os
+import time
 
 TOKEN = ""
 HEADERS = {"Authorization": f"Bearer {TOKEN}"}
@@ -59,13 +60,11 @@ def get_repos():
         print(f"Processando página {page_count + 1}...")
         response = requests.post(URL, json={"query": QUERY, "variables": variables}, headers=HEADERS, timeout=60)
         
-        # Verifica headers de rate limit do GitHub
         rate_limit_remaining = int(response.headers.get('x-ratelimit-remaining', 0))
         rate_limit_reset = response.headers.get('x-ratelimit-reset', 0)
         
         print(f"Rate limit restante: {rate_limit_remaining}")
         
-        # Se restam poucos pontos, pausa até resetar (conforme documentação GitHub)
         if rate_limit_remaining < 100:
             import time
             reset_time = int(rate_limit_reset)
@@ -113,7 +112,7 @@ def get_repos():
                 }
                 repos.append(repo_data)
                 found_in_page += 1
-                print(f"✅ Encontrado: {repo['nameWithOwner']} (commits: {commits}, PRs: {total_prs})")
+                print(f"Encontrado: {repo['nameWithOwner']} (commits: {commits}, PRs: {total_prs})")
         
         print(f"Página {page_count + 1}: {found_in_page} repositórios válidos encontrados")
         
@@ -122,9 +121,7 @@ def get_repos():
         cursor = search_results["pageInfo"]["endCursor"]
         page_count += 1
         
-        # Pausa para respeitar rate limits (mínimo 1 segundo conforme documentação)
-        import time
-        time.sleep(2)  # 2 segundos para ser conservador
+        time.sleep(2)
     
     return repos
 

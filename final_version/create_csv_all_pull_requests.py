@@ -6,7 +6,6 @@ from typing import Dict, Any
 import random
 
 def fazer_requisicao_com_retry(api_url, headers, payload, max_tentativas=3):
-    """Faz uma requisição com sistema de retry para erros 502"""
     for tentativa in range(max_tentativas):
         try:
             print(f"Fazendo requisição (tentativa {tentativa + 1}/{max_tentativas})...")
@@ -15,13 +14,13 @@ def fazer_requisicao_com_retry(api_url, headers, payload, max_tentativas=3):
                 api_url,
                 headers=headers,
                 json=payload,
-                timeout=30  # Timeout de 30 segundos
+                timeout=30
             )
             
             if response.status_code == 200:
                 return response
             elif response.status_code == 502:
-                wait_time = (2 ** tentativa) * 3 + random.uniform(1, 3)  # 3, 6, 12 segundos + jitter
+                wait_time = (2 ** tentativa) * 3 + random.uniform(1, 3)
                 print(f"Erro 502 (Bad Gateway) - Tentativa {tentativa + 1}. Aguardando {wait_time:.1f}s...")
                 time.sleep(wait_time)
             elif response.status_code == 403:
@@ -52,7 +51,8 @@ def main():
 
     repos = []
 
-    local_dir = os.getcwd() + dir
+    repos_dir = "\\repos\\"
+    local_dir = os.getcwd() + repos_dir
     filename = local_dir + "repos.txt"
     with open(filename, "r") as f:
         for repo in f:
@@ -151,8 +151,7 @@ def main():
             print(f"PRs buscados: {prs_coletados} / {pr_count}")
             
             if has_next_page:
-                # Sleep mais conservador para evitar rate limiting
-                sleep_time = 2 + random.uniform(0.5, 1.5)  # Entre 2.5 e 3.5 segundos
+                sleep_time = 2 + random.uniform(0.5, 1.5)
                 print(f"Aguardando {sleep_time:.1f}s antes da próxima requisição...")
                 time.sleep(sleep_time)
     
