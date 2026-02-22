@@ -3,9 +3,9 @@ import csv
 import os
 import time
 
-TOKEN = ""
-HEADERS = {"Authorization": f"Bearer {TOKEN}"}
-URL = "https://api.github.com/graphql"
+from utils import GITHUB_TOKEN, GITHUB_GRAPHQL_URL
+
+HEADERS = {"Authorization": f"Bearer {GITHUB_TOKEN}"}
 
 ISSUES_QUERY = """
 query($cursor: String, $owner: String!, $name: String!) {
@@ -48,7 +48,7 @@ def get_issues_from_repo(owner, repo_name):
         }
         
         print(f"Coletando issues (cursor: {cursor[:10] + '...' if cursor else 'início'})")
-        response = requests.post(URL, json={"query": ISSUES_QUERY, "variables": variables}, headers=HEADERS, timeout=60)
+        response = requests.post(GITHUB_GRAPHQL_URL, json={"query": ISSUES_QUERY, "variables": variables}, headers=HEADERS, timeout=60)
         
         rate_limit_remaining = int(response.headers.get('x-ratelimit-remaining', 0))
         print(f"Rate limit restante: {rate_limit_remaining}")

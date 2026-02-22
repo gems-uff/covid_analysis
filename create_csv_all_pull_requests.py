@@ -5,6 +5,8 @@ import csv
 from typing import Dict, Any
 import random
 
+from utils import GITHUB_GRAPHQL_URL, GITHUB_TOKEN, RESOURCES_DIR
+
 def fazer_requisicao_com_retry(api_url, headers, payload, max_tentativas=3):
     for tentativa in range(max_tentativas):
         try:
@@ -45,15 +47,11 @@ def fazer_requisicao_com_retry(api_url, headers, payload, max_tentativas=3):
     return None
 
 def main():
-    token = ''
-    headers = {'Authorization': f'token {token}'}
-    api_url = 'https://api.github.com/graphql'
+    headers = {'Authorization': f'token {GITHUB_TOKEN}'}
 
     repos = []
 
-    repos_dir = "\\repos\\"
-    local_dir = os.getcwd() + repos_dir
-    filename = local_dir + "repos.txt"
+    filename = os.path.join(RESOURCES_DIR, "repos.txt")
     with open(filename, "r") as f:
         for repo in f:
             repos.append(repo.strip())
@@ -116,7 +114,7 @@ def main():
                 "variables": variables
             }
 
-            response = fazer_requisicao_com_retry(api_url, headers, payload)
+            response = fazer_requisicao_com_retry(GITHUB_GRAPHQL_URL, headers, payload)
             
             if response is None:
                 print("Falha em todas as tentativas de requisição. Interrompendo...")
@@ -155,7 +153,7 @@ def main():
                 print(f"Aguardando {sleep_time:.1f}s antes da próxima requisição...")
                 time.sleep(sleep_time)
     
-    with open('all_prs.csv', 'w', newline='', encoding='utf-8') as csvfile:
+    with open(os.path.join(RESOURCES_DIR, 'all_prs.csv'), 'w', newline='', encoding='utf-8') as csvfile:
         writer = csv.writer(csvfile)
         writer.writerow(['repository', 'number', 'title', 'author_login', 'state', 'opened_at', 'closed_at',
                          'merged_at', 'merged', 'mergeCommit', 'additions', 'deletions', 'changedFiles'])

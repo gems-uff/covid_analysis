@@ -4,7 +4,7 @@ import get_numero_total_autores
 import create_csv_all_repos
 import create_csv_all_issues
 
-def main():	
+def main():
 	print("INICIANDO BUSCA E FILTRAGEM DE REPOSITÓRIOS...\n")
 	create_csv_all_repos.main()
 	print("\nBUSCA E FILTRAGEM FINALIZADA")

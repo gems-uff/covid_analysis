@@ -67,7 +67,7 @@ def main():
         
         os.chdir(original_cwd)
         
-        if commits >= 10000 and authors >= 100:
+        if commits >= 1000 and authors >= 10:
             print(f"MANTIDO: {repo_name} ({commits:,} commits, {authors} autores)")
             valid_repos.append(repo_name)
         else:

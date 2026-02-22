@@ -1,24 +1,26 @@
 import requests
 import csv
 import os
-import time
+from time import sleep
 
-TOKEN = ""
-HEADERS = {"Authorization": f"Bearer {TOKEN}"}
-URL = "https://api.github.com/graphql"
+from utils import GITHUB_TOKEN, RESOURCES_DIR, GITHUB_GRAPHQL_URL
+
+HEADERS = {"Authorization": f"Bearer {GITHUB_TOKEN}"}
 
 QUERY = """
 query($cursor: String) {
-    search(query: "stars:>=5000 fork:false created:>=2016-03-01 is:public", type: REPOSITORY, first: 50, after: $cursor) {
+    search(query: "stars:>=5000 fork:false created:<=2016-03-01 is:public", type: REPOSITORY, first: 50, after: $cursor) {
         pageInfo {
             hasNextPage
             endCursor
         }
         nodes {
             ... on Repository {
-                id
-                nameWithOwner
-                defaultBranchRef {
+                owner {
+                    login
+                }
+                name
+                commits: defaultBranchRef {
                     target {
                         ... on Commit {
                             history {
@@ -48,17 +50,19 @@ query($cursor: String) {
 }
 """
 
+
 def get_repos():
     repos = []
     cursor = None
     page_count = 0
-    max_pages = 1000000
+    has_next_page = True
     
-    while page_count < max_pages:
+    while has_next_page:
         variables = {"cursor": cursor}
         
         print(f"Processando página {page_count + 1}...")
-        response = requests.post(URL, json={"query": QUERY, "variables": variables}, headers=HEADERS, timeout=60)
+        response = requests.post(GITHUB_GRAPHQL_URL, json={"query": QUERY, "variables": variables}, headers=HEADERS, timeout=60)
+        print(f"Status code: {response.status_code}")
         
         rate_limit_remaining = int(response.headers.get('x-ratelimit-remaining', 0))
         rate_limit_reset = response.headers.get('x-ratelimit-reset', 0)
@@ -89,16 +93,16 @@ def get_repos():
                 continue
                     
             commits = 0
-            if repo.get("defaultBranchRef") and repo["defaultBranchRef"].get("target"):
-                commits = repo["defaultBranchRef"]["target"]["history"]["totalCount"]
+            if repo.get("commits") and repo["commits"].get("target"):
+                commits = repo["commits"]["target"]["history"]["totalCount"]
             
             total_prs = repo["pullRequests"]["totalCount"]
             total_issues = repo["issues"]["totalCount"]
             
-            if commits >= 10000 and total_prs >= 1000 and total_issues >= 100:
+            if commits >= 1000 and total_prs >= 1000 and total_issues >= 20:
                 repo_data = {
-                    "id": repo["id"],
-                    "name": repo["nameWithOwner"],
+                    "owner": repo["owner"],
+                    "name": repo["name"],
                     "commits": commits,
                     "forks": repo["forkCount"],
                     "mainLanguage": repo["primaryLanguage"]["name"] if repo.get("primaryLanguage") else "",
@@ -112,7 +116,7 @@ def get_repos():
                 }
                 repos.append(repo_data)
                 found_in_page += 1
-                print(f"Encontrado: {repo['nameWithOwner']} (commits: {commits}, PRs: {total_prs})")
+                print(f"Encontrado: {repo['owner'] + '/' + repo['name']} (commits: {commits}, PRs: {total_prs})")
         
         print(f"Página {page_count + 1}: {found_in_page} repositórios válidos encontrados")
         
@@ -121,16 +125,16 @@ def get_repos():
         cursor = search_results["pageInfo"]["endCursor"]
         page_count += 1
         
-        time.sleep(2)
+        sleep(2)
     
     return repos
 
-def save_to_files(repos):
-    repos_dir = os.getcwd() + "\\repos\\"
-    os.makedirs(repos_dir, exist_ok=True)
 
+def save_to_files(repos):
+    repos_dir = os.path.join(RESOURCES_DIR, "")
+    
     with open(repos_dir + "repos.csv", "w", newline="", encoding="utf-8") as csvfile:
-        fieldnames = ["id", "name", "commits", "forks", "mainLanguage", 
+        fieldnames = ["owner","name", "commits", "forks", "mainLanguage", 
                     "stargazers", "createdAt", "pushedAt", "updatedAt", "totalIssues", 
                     "totalPullRequests", "hasWiki"]
         writer = csv.DictWriter(csvfile, fieldnames=fieldnames)
@@ -141,7 +145,7 @@ def save_to_files(repos):
 
     with open(repos_dir + "repos.txt", "w", encoding="utf-8") as txtfile:
         for repo in repos:
-            txtfile.write(repo["name"] + "\n")
+            txtfile.write(repo["owner"] + "/" + repo["name"] + "\n")
 
 def main():
     repos = get_repos()

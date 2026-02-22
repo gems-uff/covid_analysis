@@ -2,10 +2,10 @@ import os
 import requests
 import time
 
-TOKEN = ""
+from utils import GITHUB_GRAPHQL_URL, GITHUB_TOKEN
 
 headers = {
-    "Authorization": f"Bearer {TOKEN}",
+    "Authorization": f"Bearer {GITHUB_TOKEN}",
     "Content-Type": "application/json"
 }
 
@@ -45,7 +45,7 @@ def make_request(cursor=None):
     variables = {"cursor": cursor}
     
     response = requests.post(
-        "https://api.github.com/graphql",
+        GITHUB_GRAPHQL_URL,
         headers=headers,
         json={"query": query, "variables": variables},
         timeout=30
