@@ -21,7 +21,7 @@ def load():
             repositories[repo['owner'] + '/' + repo['name']] = repo
         print('Done!')
     except IOError:
-        print('Failed!')
+        print('File not found! Starting with empty dataset.')
     return repositories
 
 
@@ -82,7 +82,7 @@ def main():
     }
 
     request = {
-        'query': open('src/query.graphql', 'r').read(),
+        'query': open('query.graphql', 'r').read(),
         'variables': variables
     }
 

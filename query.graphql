@@ -27,13 +27,15 @@ query characterizeProjects($filter: String!, $repositoriesPerPage: Int, $cursor:
                 primaryLanguage {
                     name
                 }
+                languages {
+                    totalCount
+                }
                 stargazers {
                     totalCount
                 }
                 issues {
                     totalCount
                 }
-                
                 pullRequests {
                     totalCount
                 }
