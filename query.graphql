@@ -1,0 +1,44 @@
+query characterizeProjects($filter: String!, $repositoriesPerPage: Int, $cursor: String) {
+    search(query: $filter, type: REPOSITORY, first: $repositoriesPerPage, after: $cursor) {
+        pageInfo {
+            endCursor
+            hasNextPage
+        }
+        repositoryCount
+        nodes {
+            ... on Repository {
+                owner {
+                    login
+                }
+                name
+                commits: defaultBranchRef {
+                    target {
+                        ... on Commit {
+                            history {
+                                totalCount
+                            }
+                        }
+                    }
+                }
+                createdAt
+                pushedAt
+                updatedAt
+                forkCount
+                primaryLanguage {
+                    name
+                }
+                stargazers {
+                    totalCount
+                }
+                issues {
+                    totalCount
+                }
+                
+                pullRequests {
+                    totalCount
+                }
+                hasWikiEnabled
+            }
+        }
+    }
+}
