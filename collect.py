@@ -6,38 +6,10 @@ from pprint import pprint
 import pandas as pd
 import requests
 
-from utils import PROJECTS_FILE, GITHUB_TOKEN, GITHUB_GRAPHQL_URL
+from utils import PROJECTS_FILE, GITHUB_TOKEN, GITHUB_GRAPHQL_URL, save
 
 # Minimum number of stars
 MIN_STARS = 5000
-
-def load():
-    repositories = dict()
-    print(f'Loading repositories from {PROJECTS_FILE}...', end=' ')
-    try:
-        df = pd.read_excel(PROJECTS_FILE, keep_default_na=False)
-        for i, row in df.iterrows():
-            repo = row.to_dict()
-            repositories[repo['owner'] + '/' + repo['name']] = repo
-        print('Done!')
-    except IOError:
-        print('File not found! Starting with empty dataset.')
-    return repositories
-
-
-def save(repositories):
-    repositories.update(load())
-    print(f'Saving repositories to {PROJECTS_FILE}...', end=' ')
-    df = pd.DataFrame(repositories.values())
-    for col in ["createdAt", "pushedAt"]:
-        df[col] = (
-            pd.to_datetime(df[col], errors="coerce", utc=True)
-            .dt.tz_convert(None)
-        )
-
-    df.sort_values('stargazers', ascending=False, inplace=True)
-    df.to_excel(PROJECTS_FILE, index=False)
-    print('Done!')
 
 
 def query_filter(min_stars, last_activity=90):
@@ -154,7 +126,7 @@ def main():
         print(response)
         raise
     finally:
-        save(all_repositories)
+        save(all_repositories, PROJECTS_FILE)
 
 
 if __name__ == "__main__":

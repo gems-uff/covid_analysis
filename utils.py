@@ -1,9 +1,46 @@
 import os
+import pandas as pd
 
 BASE_DIR = os.path.dirname(os.path.realpath(__file__))
 RESOURCES_DIR = BASE_DIR + os.sep + 'resources'
-PROJECTS_FILE = RESOURCES_DIR + os.sep + 'projects.xlsx'
-FILTERED_PROJECTS_FILE = RESOURCES_DIR + os.sep + 'filtered_projects.xlsx'
+REPOS_DIR = RESOURCES_DIR + os.sep + 'repos'
 
+TEST_FILE = RESOURCES_DIR + os.sep + 'test_projects.xlsx'
+PROJECTS_FILE = RESOURCES_DIR + os.sep + 'all_projects.xlsx'
+FILTERED_BY_COMMITS_PRS_ISSUES_FILE = RESOURCES_DIR + os.sep + 'filtered_by_commits_prs_issues.xlsx'
+FILTERED_BY_AUTHORS_FILE = RESOURCES_DIR + os.sep + 'filtered_by_authors.xlsx'
+SUCCESSFUL_CLONES_FILE = RESOURCES_DIR + os.sep + 'successful_clones.txt'
+ORDENADO = RESOURCES_DIR + os.sep + 'ordenado.xlsx'
+
+GITHUB_URL = 'https://github.com'
 GITHUB_GRAPHQL_URL = 'https://api.github.com/graphql'
-GITHUB_TOKEN = os.getenv('GITHUB_TOKEN')
+# GITHUB_TOKEN = os.getenv('GITHUB_TOKEN')
+GITHUB_TOKEN = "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"
+
+
+def load(file_path):
+    repos = dict()
+    print(f'Loading repositories from {file_path}...', end=' ')
+    try:
+        df = pd.read_excel(file_path, keep_default_na=False)
+        for i, row in df.iterrows():
+            repo = row.to_dict()
+            repos[f'{repo['owner']}/{repo['name']}'] = repo
+        print('Done!')
+    except IOError:
+        print('File not found! Starting with empty dataset.')
+    return repos
+
+
+def save(repos, file_path, columns=["createdAt", "pushedAt"]):
+    print(f'Saving repositories to {file_path}...', end=' ')
+    df = pd.DataFrame(repos.values())
+    for col in columns:
+        df[col] = (
+            pd.to_datetime(df[col], errors="coerce", utc=True)
+            .dt.tz_convert(None)
+        )
+
+    df.sort_values('stargazers', ascending=False, inplace=True)
+    df.to_excel(file_path, index=False)
+    print('Done!')

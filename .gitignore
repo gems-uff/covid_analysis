@@ -1,4 +1,6 @@
-__pycache__/
+__pycache__
 *.csv
 *.txt
 *.xlsx
+.vscode
+*.pyc
