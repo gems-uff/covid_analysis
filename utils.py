@@ -14,8 +14,7 @@ ORDENADO = RESOURCES_DIR + os.sep + 'ordenado.xlsx'
 
 GITHUB_URL = 'https://github.com'
 GITHUB_GRAPHQL_URL = 'https://api.github.com/graphql'
-# GITHUB_TOKEN = os.getenv('GITHUB_TOKEN')
-GITHUB_TOKEN = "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"
+GITHUB_TOKEN = os.getenv('GITHUB_TOKEN')
 
 
 def load(file_path):
