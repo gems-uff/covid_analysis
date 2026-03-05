@@ -5,16 +5,18 @@ import pandas as pd
 import re
 import time
 
-from utils import FILTERED_BY_AUTHORS_FILE, FILTERED_BY_COMMITS_PRS_ISSUES_FILE, PROJECTS_FILE, GITHUB_URL, REPOS_DIR, SUCCESSFUL_CLONES_FILE, save, load
+from utils import FILTERED_BY_AUTHORS_FILE, FILTERED_BY_SAMPLE_SIZE_FILE, FILTERED_BY_COMMITS_PRS_ISSUES_FILE, PROJECTS_FILE, GITHUB_URL, REPOS_DIR, SUCCESSFUL_CLONES_FILE, SAMPLE_SIZE, save, load
 
-def filter_by_commits_prs_issues(repos, filtered_repos):
+def filter_by_commits_prs_issues(repos):
+    filtered_repos = FILTERED_BY_COMMITS_PRS_ISSUES_FILE
+    
     df = pd.read_excel(repos)
 
     commits = pd.to_numeric(df["commits"], errors="coerce")
     prs = pd.to_numeric(df["pullRequests"], errors="coerce")
     issues = pd.to_numeric(df["issues"], errors="coerce")
 
-    mask = (commits >= 1000) & (prs >= 1000) & (issues >= 20)
+    mask = (commits >= 1000) & (prs >= 1000) & (issues >= 1000)
     filtered_df = df[mask].copy()
 
     for col in ["createdAt", "pushedAt"]:
@@ -28,6 +30,23 @@ def filter_by_commits_prs_issues(repos, filtered_repos):
     filtered_df.to_excel(filtered_repos, index=False)
 
     print(f"{len(df)-len(filtered_df)} projects removed from {repos} and saved {len(filtered_df)} to {filtered_repos}")
+
+
+def filter_by_sample_size(repos, sample_size):
+    filtered_repos = FILTERED_BY_SAMPLE_SIZE_FILE
+
+    df = pd.read_excel(repos)
+    
+    if len(df) <= sample_size:
+        print(f"O arquivo já possui {len(df)} linhas, o que é menor ou igual ao SAMPLE_SIZE ({sample_size}).")
+        df.to_excel(filtered_repos, index=False)
+        return
+
+    filtered_df = df.sample(n=sample_size).copy()
+    
+    filtered_df.to_excel(filtered_repos, index=False)
+    
+    print(f"Amostra de {len(filtered_df)} projetos selecionada de {repos} e salva em {filtered_repos}")
 
 
 def count_unique_authors(repo_path):
@@ -120,7 +139,9 @@ def on_rm_error(func, path, exc_info):
     func(path)
 
 
-def filter_by_authors(repos, filtered_repos):
+def filter_by_authors(repos):
+    filtered_repos = FILTERED_BY_AUTHORS_FILE
+
     try:
         df = pd.read_excel(repos)
     except FileNotFoundError:
@@ -197,9 +218,11 @@ def filter_by_authors(repos, filtered_repos):
 def main():
     os.makedirs(REPOS_DIR, exist_ok=True)
 
-    filter_by_commits_prs_issues(PROJECTS_FILE, FILTERED_BY_COMMITS_PRS_ISSUES_FILE)
+    filter_by_commits_prs_issues(PROJECTS_FILE)
+
+    filter_by_sample_size(FILTERED_BY_COMMITS_PRS_ISSUES_FILE, SAMPLE_SIZE)
     
-    filter_by_authors(FILTERED_BY_COMMITS_PRS_ISSUES_FILE, FILTERED_BY_AUTHORS_FILE)
+    filter_by_authors(FILTERED_BY_SAMPLE_SIZE_FILE)
 
 
 if __name__ == "__main__":

@@ -8,14 +8,17 @@ REPOS_DIR = RESOURCES_DIR + os.sep + 'repos'
 TEST_FILE = RESOURCES_DIR + os.sep + 'test_projects.xlsx'
 PROJECTS_FILE = RESOURCES_DIR + os.sep + 'all_projects.xlsx'
 FILTERED_BY_COMMITS_PRS_ISSUES_FILE = RESOURCES_DIR + os.sep + 'filtered_by_commits_prs_issues.xlsx'
+FILTERED_BY_SAMPLE_SIZE_FILE = RESOURCES_DIR + os.sep + 'filtered_by_sample_size.xlsx'
 FILTERED_BY_AUTHORS_FILE = RESOURCES_DIR + os.sep + 'filtered_by_authors.xlsx'
 SUCCESSFUL_CLONES_FILE = RESOURCES_DIR + os.sep + 'successful_clones.txt'
-ORDENADO = RESOURCES_DIR + os.sep + 'ordenado.xlsx'
+PLOTS_DIR = RESOURCES_DIR + os.sep + 'plots'
+METRICS_DIR = RESOURCES_DIR + os.sep + 'metrics'
 
 GITHUB_URL = 'https://github.com'
 GITHUB_GRAPHQL_URL = 'https://api.github.com/graphql'
 GITHUB_TOKEN = os.getenv('GITHUB_TOKEN')
 
+SAMPLE_SIZE = 64
 
 def load(file_path):
     repos = dict()
