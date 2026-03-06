@@ -36,6 +36,7 @@ query($cursor: String, $owner: String!, $name: String!) {
 }
 """
 
+
 def get_issues_from_repo(owner, repo_name):
     issues = []
     cursor = None
@@ -104,6 +105,7 @@ def get_issues_from_repo(owner, repo_name):
     
     return issues
 
+
 def main():
     repos_txt_path = os.getcwd() + "\\repos\\repos.txt"
     
@@ -143,6 +145,7 @@ def main():
     print(f"Coleta de issues finalizada!")
     print(f"{len(all_issues)} issues coletadas de {len(repo_names)} repositórios")
     print(f"Dados salvos em: all_issues.csv")
+
 
 if __name__ == "__main__":
     main()
