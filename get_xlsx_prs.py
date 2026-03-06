@@ -78,7 +78,7 @@ def fetch_pull_requests(owner, name):
     total_prs = '?'
     
     while has_next_page:
-        print(f'[{owner}/{name}] Trying to retrieve the next {variables["prsPerPage"]} ({len(all_prs)}/{total_prs} PRs...')
+        print(f'[{owner}/{name}] Trying to retrieve the next {variables["prsPerPage"]} PRs...\nProgress: {len(all_prs)}/{total_prs}')
         
         request_payload = {
             'query': PR_QUERY,
