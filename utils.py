@@ -11,6 +11,7 @@ FILTERED_BY_COMMITS_PRS_ISSUES_FILE = RESOURCES_DIR + os.sep + 'filtered_by_comm
 FILTERED_BY_SAMPLE_SIZE_FILE = RESOURCES_DIR + os.sep + 'filtered_by_sample_size.xlsx'
 FILTERED_BY_AUTHORS_FILE = RESOURCES_DIR + os.sep + 'filtered_by_authors.xlsx'
 SUCCESSFUL_CLONES_FILE = RESOURCES_DIR + os.sep + 'successful_clones.txt'
+SUCCESSFUL_PRS_FILE = RESOURCES_DIR + os.sep + 'successful_prs.txt'
 PLOTS_DIR = RESOURCES_DIR + os.sep + 'plots'
 METRICS_DIR = RESOURCES_DIR + os.sep + 'metrics'
 
