@@ -1,11 +1,11 @@
-from utils import REPOS_DIR, SAMPLE_SIZE, PRS_GROUPED_BY_MONTH_FILE, ISSUES_GROUPED_BY_MONTH_FILE
+from utils import REPOS_DIR, SAMPLE_SIZE, PRS_CREATEDAT_GROUPED_BY_MONTH_FILE, ISSUES_GROUPED_BY_MONTH_FILE
 import os
 import pandas as pd
 from collections import defaultdict
 from datetime import datetime
 
 
-def group_by_month():
+def group_by_month_createdAt():
     all_prs = {}
     all_issues = {}
     with os.scandir(REPOS_DIR) as items:
@@ -49,7 +49,7 @@ def group_by_month():
 
 
 def main():
-    all_prs, all_issues = group_by_month()
+    all_prs, all_issues = group_by_month_createdAt()
     tables = []
 
     print("Creating all PULL REQUESTS excel...")
@@ -62,7 +62,7 @@ def main():
 
     final_prs_df = pd.concat(tables, ignore_index=True)
     final_prs_df = final_prs_df.sort_values(by=['Origin', 'createdAt'])
-    final_prs_df.to_excel(PRS_GROUPED_BY_MONTH_FILE, index=False)
+    final_prs_df.to_excel(PRS_CREATEDAT_GROUPED_BY_MONTH_FILE, index=False)
 
     print(f"File 'prs_grouped_by_month.xlsx' succesfully created!")
 
