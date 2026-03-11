@@ -4,15 +4,17 @@ import seaborn as sns
 
 from utils import PRS_CREATEDAT_GROUPED_BY_MONTH_FILE, PRS_MERGEDAT_GROUPED_BY_MONTH_FILE, ISSUES_GROUPED_BY_MONTH_FILE, BOXPLOT_PRS_CREATEDAT_PER_MONTH_FILE, BOXPLOT_PRS_MERGEDAT_PER_MONTH_FILE, BOXPLOT_ISSUES_PER_MONTH_FILE
 
-def generate_boxplot_from_excel():
+def generate_boxplot_from_excel(showfliers_on):
+    with_fliers = " (without flier).png"
+
     print('Reading excels...')
     prs_createdAt_df = pd.read_excel(PRS_CREATEDAT_GROUPED_BY_MONTH_FILE)
     prs_mergedAt_df = pd.read_excel(PRS_MERGEDAT_GROUPED_BY_MONTH_FILE)
     issues_df = pd.read_excel(ISSUES_GROUPED_BY_MONTH_FILE)
 
-    counts_prs_createdAt_df = prs_createdAt_df.groupby(['MonthYear', 'Origin']).size().reset_index(name='PR_Count')
-    counts_prs_mergedAt_df = prs_mergedAt_df.groupby(['MonthYear', 'Origin']).size().reset_index(name='PR_Count')
-    counts_issues_df = issues_df.groupby(['MonthYear', 'Origin']).size().reset_index(name='PR_Count')
+    counts_prs_createdAt_df = prs_createdAt_df.groupby(['MonthYear', 'Origin']).size().reset_index(name='Count')
+    counts_prs_mergedAt_df = prs_mergedAt_df.groupby(['MonthYear', 'Origin']).size().reset_index(name='Count')
+    counts_issues_df = issues_df.groupby(['MonthYear', 'Origin']).size().reset_index(name='Count')
 
     counts_prs_createdAt_df['SortDate'] = pd.to_datetime(counts_prs_createdAt_df['MonthYear'], format='%m/%Y')
     counts_prs_mergedAt_df['SortDate'] = pd.to_datetime(counts_prs_mergedAt_df['MonthYear'], format='%m/%Y')
@@ -27,14 +29,15 @@ def generate_boxplot_from_excel():
     issues_ordered_months = counts_issues_df['MonthYear'].unique().tolist()
 
     # CREATED AT PULL REQUESTS
-    print('Creating PULL REQUESTS bloxplot...')
+    print('Creating CREATED AT PULL REQUESTS bloxplot...')
     plt.figure(figsize=(16, 8))
 
     sns.boxplot(
         data=counts_prs_createdAt_df,
         x='MonthYear',
-        y='PR_Count',
-        order=counts_prs_createdAt_df['MonthYear'].unique()
+        y='Count',
+        order=counts_prs_createdAt_df['MonthYear'].unique(),
+        showfliers=showfliers_on
     )
 
     if '02/2020' in prs_createdAt_ordered_months:
@@ -48,9 +51,13 @@ def generate_boxplot_from_excel():
     plt.xticks(rotation=90)
     plt.tight_layout()
 
-    print('Saving PULL REQUESTS boxplot...')
-    plt.savefig(BOXPLOT_PRS_CREATEDAT_PER_MONTH_FILE)
-    print('PULL REQUESTS boxplot succesfully created!')
+    print('Saving CREATED AT PULL REQUESTS boxplot...')
+    if showfliers_on:
+        plt.savefig(BOXPLOT_PRS_CREATEDAT_PER_MONTH_FILE)
+    else:
+        plt.savefig(BOXPLOT_PRS_CREATEDAT_PER_MONTH_FILE[:-4] + with_fliers)
+        
+    print('CREATED AT PULL REQUESTS boxplot succesfully created!')
     plt.close()
 
     # MERGED AT PULL REQUESTS
@@ -60,8 +67,9 @@ def generate_boxplot_from_excel():
     sns.boxplot(
         data=counts_prs_mergedAt_df,
         x='MonthYear',
-        y='PR_Count',
-        order=counts_prs_mergedAt_df['MonthYear'].unique()
+        y='Count',
+        order=counts_prs_mergedAt_df['MonthYear'].unique(),
+        showfliers=showfliers_on
     )
 
     if '02/2020' in prs_mergedAt_ordered_months:
@@ -76,7 +84,11 @@ def generate_boxplot_from_excel():
     plt.tight_layout()
 
     print('Saving MERGED AT PULL REQUESTS boxplot...')
-    plt.savefig(BOXPLOT_PRS_MERGEDAT_PER_MONTH_FILE)
+    if showfliers_on:
+        plt.savefig(BOXPLOT_PRS_MERGEDAT_PER_MONTH_FILE)
+    else:
+        plt.savefig(BOXPLOT_PRS_MERGEDAT_PER_MONTH_FILE[:-4] + with_fliers)
+        
     print('MERGED AT PULL REQUESTS boxplot succesfully created!')
     plt.close()
 
@@ -87,8 +99,9 @@ def generate_boxplot_from_excel():
     sns.boxplot(
         data=counts_issues_df,
         x='MonthYear',
-        y='PR_Count',
-        order=counts_issues_df['MonthYear'].unique()
+        y='Count',
+        order=counts_issues_df['MonthYear'].unique(),
+        showfliers=showfliers_on
     )
 
     if '02/2020' in issues_ordered_months:
@@ -103,13 +116,17 @@ def generate_boxplot_from_excel():
     plt.tight_layout()
 
     print('Saving ISSUES boxplot...')
-    plt.savefig(BOXPLOT_ISSUES_PER_MONTH_FILE)
+    if showfliers_on:
+        plt.savefig(BOXPLOT_ISSUES_PER_MONTH_FILE)
+    else:
+        plt.savefig(BOXPLOT_ISSUES_PER_MONTH_FILE[:-4] + with_fliers)
+
     print('ISSUES boxplot succesfully created!')
     plt.close()
 
 
 def main():
-    generate_boxplot_from_excel()
+    generate_boxplot_from_excel(True)
 
 
 if __name__ == "__main__":
