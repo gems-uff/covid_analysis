@@ -1,12 +1,13 @@
-from utils import REPOS_DIR, SAMPLE_SIZE, PRS_GROUPED_BY_MONTH_FILE
+from utils import REPOS_DIR, SAMPLE_SIZE, PRS_GROUPED_BY_MONTH_FILE, ISSUES_GROUPED_BY_MONTH_FILE
 import os
 import pandas as pd
 from collections import defaultdict
 from datetime import datetime
 
 
-def group_by_month(attribute):
-    all_attributes = {}
+def group_by_month():
+    all_prs = {}
+    all_issues = {}
     with os.scandir(REPOS_DIR) as items:
         i = 0
         for item in items:
@@ -17,41 +18,68 @@ def group_by_month(attribute):
                 i += 1
                 print(f"[{i}/{SAMPLE_SIZE}] Processing repository: {owner}/{name}")
 
-                path = os.path.join(REPOS_DIR, folder, folder + f"_{attribute}.xlsx")
-                df = pd.read_excel(path)
+                prs_path = os.path.join(REPOS_DIR, folder, folder + f"_prs.xlsx")
+                issues_path = os.path.join(REPOS_DIR, folder, folder + "_issues.xlsx")
 
-                df['createdAt'] = pd.to_datetime(df['createdAt'])
+                prs_df = pd.read_excel(prs_path)                
+                issues_df = pd.read_excel(issues_path)
 
-                df = df[
-                    ((df['createdAt'] >= '2018-03-01') & (df['createdAt'] < '2022-03-01')) |
-                    ((df['createdAt'] >= '2023-03-01') & (df['createdAt'] < '2025-03-01'))
+                prs_df['createdAt'] = pd.to_datetime(prs_df['createdAt'])
+                issues_df['createdAt'] = pd.to_datetime(issues_df['createdAt'])
+
+                prs_df = prs_df[
+                    ((prs_df['createdAt'] >= '2018-03-01') & (prs_df['createdAt'] < '2022-03-01')) |
+                    ((prs_df['createdAt'] >= '2023-03-01') & (prs_df['createdAt'] < '2025-03-01'))
+                ]
+                issues_df = issues_df[
+                    ((issues_df['createdAt'] >= '2018-03-01') & (issues_df['createdAt'] < '2022-03-01')) |
+                    ((issues_df['createdAt'] >= '2023-03-01') & (issues_df['createdAt'] < '2025-03-01'))
                 ]
 
-                df['MonthYear'] = df['createdAt'].dt.strftime('%m/%Y')
+                prs_df['MonthYear'] = prs_df['createdAt'].dt.strftime('%m/%Y')
+                issues_df['MonthYear'] = issues_df['createdAt'].dt.strftime('%m/%Y')
 
-                groupByMonth = {mes: dados for mes, dados in df.groupby('MonthYear')}
-                all_attributes[folder] = groupByMonth
+                prs_groupByMonth = {month: data for month, data in prs_df.groupby('MonthYear')}
+                issues_groupByMonth = {month: data for month, data in issues_df.groupby('MonthYear')}
 
-    return all_attributes
+                all_prs[folder] = prs_groupByMonth
+                all_issues[folder] = issues_groupByMonth
+
+    return all_prs, all_issues
 
 
 def main():
-    all_prs = group_by_month("issues")
+    all_prs, all_issues = group_by_month()
     tables = []
 
+    print("Creating all PULL REQUESTS excel...")
     for key_folder, dict_months in all_prs.items():
+        for month, prs_df in dict_months.items():
+            print(f"[prs] Processing: {key_folder} | Month: {month}")
+            prs_df = prs_df.copy()
+            prs_df['Origin'] = key_folder
+            tables.append(prs_df)
+
+    final_prs_df = pd.concat(tables, ignore_index=True)
+    final_prs_df = final_prs_df.sort_values(by=['Origin', 'createdAt'])
+    final_prs_df.to_excel(PRS_GROUPED_BY_MONTH_FILE, index=False)
+
+    print(f"File 'prs_grouped_by_month.xlsx' succesfully created!")
+
+    print("Creating all ISSUES excel...")
+    for key_folder, dict_months in all_issues.items():
         for month, df in dict_months.items():
-            print(f"Processing: {key_folder} | Month: {month}")
+            print(f"[issues] Processing: {key_folder} | Month: {month}")
             df = df.copy()
             df['Origin'] = key_folder
             tables.append(df)
 
+    final_issues_df = pd.concat(tables, ignore_index=True)
+    final_issues_df = final_issues_df.sort_values(by=['Origin', 'createdAt'])
+    final_issues_df.to_excel(ISSUES_GROUPED_BY_MONTH_FILE, index=False)
 
-    final_df = pd.concat(tables, ignore_index=True)
-    final_df = final_df.sort_values(by=['Origin', 'createdAt'])
-    final_df.to_excel(PRS_GROUPED_BY_MONTH_FILE, index=False)
-    print("File 'prs_grouped_by_month.xlsx' succesfully created!")
+    print(f"File 'issues_grouped_by_month.xlsx' succesfully created!")
+    
 
-
-if "__main__":
+if __name__ == "__main__":
     main()

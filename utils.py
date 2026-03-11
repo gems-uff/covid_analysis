@@ -11,12 +11,14 @@ FILTERED_BY_COMMITS_PRS_ISSUES_FILE = RESOURCES_DIR + os.sep + 'filtered_by_comm
 FILTERED_BY_SAMPLE_SIZE_FILE = RESOURCES_DIR + os.sep + 'filtered_by_sample_size.xlsx'
 FILTERED_BY_AUTHORS_FILE = RESOURCES_DIR + os.sep + 'filtered_by_authors.xlsx'
 PRS_GROUPED_BY_MONTH_FILE = RESOURCES_DIR + os.sep + 'prs_grouped_by_month.xlsx'
+ISSUES_GROUPED_BY_MONTH_FILE = RESOURCES_DIR + os.sep + 'issues_grouped_by_month.xlsx'
 SUCCESSFUL_CLONES_FILE = RESOURCES_DIR + os.sep + 'successful_clones.txt'
 SUCCESSFUL_PRS_FILE = RESOURCES_DIR + os.sep + 'successful_prs.txt'
 SUCCESSFUL_ISSUES_FILE = RESOURCES_DIR + os.sep + 'successful_issues.txt'
 
 PLOTS_DIR = RESOURCES_DIR + os.sep + 'plots'
-BOXPLOT_PER_MONTH = PLOTS_DIR + os.sep + 'boxplot_per_month.png'
+BOXPLOT_PRS_PER_MONTH_FILE = PLOTS_DIR + os.sep + 'boxplot_prs_per_month.png'
+BOXPLOT_ISSUES_PER_MONTH_FILE = PLOTS_DIR + os.sep + 'boxplot_issues_per_month.png'
 
 METRICS_DIR = RESOURCES_DIR + os.sep + 'metrics'
 
