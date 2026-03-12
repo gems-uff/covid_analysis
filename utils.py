@@ -22,6 +22,8 @@ BOXPLOT_PRS_CREATEDAT_PER_MONTH_FILE = PLOTS_DIR + os.sep + 'boxplot_prs_created
 BOXPLOT_PRS_MERGEDAT_PER_MONTH_FILE = PLOTS_DIR + os.sep + 'boxplot_prs_mergedAt_per_month.png'
 BOXPLOT_ISSUES_PER_MONTH_FILE = PLOTS_DIR + os.sep + 'boxplot_issues_per_month.png'
 
+WITH_SHOWFLIER = " (without flier).png"
+
 METRICS_DIR = RESOURCES_DIR + os.sep + 'metrics'
 
 GITHUB_URL = 'https://github.com'

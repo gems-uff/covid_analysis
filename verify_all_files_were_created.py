@@ -23,11 +23,11 @@ def verify_if_all_files_exist():
 
                     i += 1
                 except:
-                    print(f"Erro na pasta: {folder}")
+                    print(f"Error at folder: {folder}")
                     break
                 
         if i == SAMPLE_SIZE:
-            print('Todos os arquivos foram criados')
+            print('All files were created!')
 
 
 def main():
