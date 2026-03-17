@@ -242,6 +242,7 @@ def generate_ordered_boxplot_per_month():
     plt.savefig(save_path_created)
     plt.close()
 
+    # MERGED AT PULL REQUESTS
     print('Creating MERGED AT PULL REQUESTS ordered grouped boxplot...')
     plt.figure(figsize=(20, 8))
     sns.boxplot(
@@ -257,7 +258,8 @@ def generate_ordered_boxplot_per_month():
     save_path_merged = BOXPLOT_PRS_MERGEDAT_PER_MONTH_FILE[:-4] + " (ordered).png"
     plt.savefig(save_path_merged)
     plt.close()
-
+    
+    # CREATED AT ISSUES
     print('Creating ISSUES ordered grouped boxplot...')
     plt.figure(figsize=(20, 8))
     sns.boxplot(
