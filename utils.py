@@ -20,9 +20,13 @@ SUCCESSFUL_ISSUES_FILE = RESOURCES_DIR + os.sep + 'successful_issues.txt'
 PLOTS_DIR = RESOURCES_DIR + os.sep + 'plots'
 BOXPLOT_PRS_CREATEDAT_PER_MONTH_FILE = PLOTS_DIR + os.sep + 'boxplot_prs_createdAt_per_month.png'
 BOXPLOT_PRS_MERGEDAT_PER_MONTH_FILE = PLOTS_DIR + os.sep + 'boxplot_prs_mergedAt_per_month.png'
-BOXPLOT_ISSUES_PER_MONTH_FILE = PLOTS_DIR + os.sep + 'boxplot_issues_per_month.png'
-
-WITH_SHOWFLIER = " (without flier).png"
+BOXPLOT_ISSUES_CREATEDAT_PER_MONTH_FILE = PLOTS_DIR + os.sep + 'boxplot_issues_createdAt_per_month.png'
+BOXPLOT_PRS_CREATEDAT_PER_PERIOD_FILE = PLOTS_DIR + os.sep + 'boxplot_prs_createdAt_per_period.png'
+BOXPLOT_PRS_MERGEDAT_PER_PERIOD_FILE = PLOTS_DIR + os.sep + 'boxplot_prs_mergedAt_per_period.png'
+BOXPLOT_ISSUES_CREATEDAT_PER_PERIOD_FILE = PLOTS_DIR + os.sep + 'boxplot_issues_createdAt_per_period.png'
+LINEPLOT_PRS_CREATEDAT_PER_MONTH_FILE = PLOTS_DIR + os.sep + 'lineplot_prs_createdAt_per_month.png'
+LINEPLOT_PRS_MERGEDAT_PER_MONTH_FILE = PLOTS_DIR + os.sep + 'lineplot_prs_mergedAt_per_month.png'
+LINEPLOT_ISSUES_CREATEDAT_PER_MONTH_FILE = PLOTS_DIR + os.sep + 'lineplot_issues_createdAt_per_month.png'
 
 METRICS_DIR = RESOURCES_DIR + os.sep + 'metrics'
 

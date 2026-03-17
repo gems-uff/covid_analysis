@@ -67,6 +67,7 @@ def main():
     print(f"File 'prs_grouped_by_month.xlsx' succesfully created!")
 
     print("Creating all ISSUES excel...")
+    tables = []
     for key_folder, dict_months in all_issues.items():
         for month, df in dict_months.items():
             print(f"[issues] Processing: {key_folder} | Month: {month}")
