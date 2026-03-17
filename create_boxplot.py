@@ -127,30 +127,22 @@ def generate_boxplot_per_period():
     prs_mergedAt_df = pd.read_excel(PRS_MERGEDAT_GROUPED_BY_MONTH_FILE)
     issues_df = pd.read_excel(ISSUES_GROUPED_BY_MONTH_FILE)
 
-    # 1. Convertendo para datetime direto nos dataframes originais para classificar os períodos
     prs_createdAt_df['SortDate'] = pd.to_datetime(prs_createdAt_df['MonthYear'], format='%m/%Y')
     prs_mergedAt_df['SortDate'] = pd.to_datetime(prs_mergedAt_df['MonthYear'], format='%m/%Y')
     issues_df['SortDate'] = pd.to_datetime(issues_df['MonthYear'], format='%m/%Y')
 
-    # 2. Definindo os limites exatos das datas e os nomes dos períodos
-    # right=False garante que o mês do limite superior não seja incluído no período anterior
     bins = [pd.Timestamp.min, pd.Timestamp('2020-03-01'), pd.Timestamp('2022-03-01'), pd.Timestamp.max]
     labels = ['03/2018 - 02/2020', '03/2020 - 02/2022', '03/2023 - 02/2025']
 
-    # 3. Criando a coluna 'Period' nos dataframes originais
     prs_createdAt_df['Period'] = pd.cut(prs_createdAt_df['SortDate'], bins=bins, labels=labels, right=False)
     prs_mergedAt_df['Period'] = pd.cut(prs_mergedAt_df['SortDate'], bins=bins, labels=labels, right=False)
     issues_df['Period'] = pd.cut(issues_df['SortDate'], bins=bins, labels=labels, right=False)
 
-    # 4. Agrupando por Período e Repositório, somando tudo (ignorando a quebra mensal)
-    # observed=False evita avisos no Pandas ao lidar com categorias geradas pelo pd.cut
     counts_prs_createdAt_df = prs_createdAt_df.groupby(['Period', 'Origin'], observed=False).size().reset_index(name='Count')
     counts_prs_mergedAt_df = prs_mergedAt_df.groupby(['Period', 'Origin'], observed=False).size().reset_index(name='Count')
     counts_issues_df = issues_df.groupby(['Period', 'Origin'], observed=False).size().reset_index(name='Count')
 
-    # ==========================================
     # CREATED AT PULL REQUESTS
-    # ==========================================
     print('Creating CREATED AT PULL REQUESTS boxplot by periods...')
     plt.figure(figsize=(10, 6))
     sns.boxplot(data=counts_prs_createdAt_df, x='Period', y='Count', order=labels, showfliers=False)
@@ -161,9 +153,7 @@ def generate_boxplot_per_period():
     print(f'Boxplot saved to: {save_path_created}')
     plt.close()
 
-    # ==========================================
     # MERGED AT PULL REQUESTS
-    # ==========================================
     print('Creating MERGED AT PULL REQUESTS boxplot by periods...')
     plt.figure(figsize=(10, 6))
     sns.boxplot(data=counts_prs_mergedAt_df, x='Period', y='Count', order=labels, showfliers=False)
@@ -174,9 +164,7 @@ def generate_boxplot_per_period():
     print(f'Boxplot saved to: {save_path_merged}')
     plt.close()
 
-    # ==========================================
-    # ISSUES
-    # ==========================================
+    # CREATED AT ISSUES
     print('Creating ISSUES boxplot by periods...')
     plt.figure(figsize=(10, 6))
     sns.boxplot(data=counts_issues_df, x='Period', y='Count', order=labels, showfliers=False)
@@ -204,7 +192,6 @@ def generate_ordered_boxplot_per_month():
     counts_prs_mergedAt_df['SortDate'] = pd.to_datetime(counts_prs_mergedAt_df['MonthYear'], format='%m/%Y')
     counts_issues_df['SortDate'] = pd.to_datetime(counts_issues_df['MonthYear'], format='%m/%Y')
 
-    # Processar os dataframes iterando sobre eles
     dataframes = [counts_prs_createdAt_df, counts_prs_mergedAt_df, counts_issues_df]
     
     for df in dataframes:
@@ -231,7 +218,6 @@ def generate_ordered_boxplot_per_month():
         df['MonthLabel'] = month_labels
         df.dropna(subset=['Period', 'MonthLabel'], inplace=True)
 
-    # Configuração da ordem do Eixo X e das cores exatas pedidas
     order_labels = [f"{i}º mês" for i in range(1, 25)]
     palette_colors = {
         '03/2018 - 02/2020': 'red',
@@ -239,9 +225,7 @@ def generate_ordered_boxplot_per_month():
         '03/2023 - 02/2025': 'blue'
     }
 
-    # ==========================================
-    # 1. CREATED AT PULL REQUESTS
-    # ==========================================
+    # CREATED AT PULL REQUESTS
     print('Creating CREATED AT PULL REQUESTS ordered grouped boxplot...')
     plt.figure(figsize=(20, 8))
     sns.boxplot(
@@ -258,9 +242,6 @@ def generate_ordered_boxplot_per_month():
     plt.savefig(save_path_created)
     plt.close()
 
-    # ==========================================
-    # 2. MERGED AT PULL REQUESTS
-    # ==========================================
     print('Creating MERGED AT PULL REQUESTS ordered grouped boxplot...')
     plt.figure(figsize=(20, 8))
     sns.boxplot(
@@ -277,9 +258,6 @@ def generate_ordered_boxplot_per_month():
     plt.savefig(save_path_merged)
     plt.close()
 
-    # ==========================================
-    # 3. ISSUES
-    # ==========================================
     print('Creating ISSUES ordered grouped boxplot...')
     plt.figure(figsize=(20, 8))
     sns.boxplot(
@@ -313,10 +291,8 @@ def generate_lineplot_per_month():
     counts_prs_mergedAt_df['SortDate'] = pd.to_datetime(counts_prs_mergedAt_df['MonthYear'], format='%m/%Y')
     counts_issues_df['SortDate'] = pd.to_datetime(counts_issues_df['MonthYear'], format='%m/%Y')
 
-    # Lista para forçar a ordem correta no Eixo X do gráfico de linhas
     order_labels = [f"{i}º mês" for i in range(1, 25)]
 
-    # Processar os dataframes iterando sobre eles
     dataframes = [counts_prs_createdAt_df, counts_prs_mergedAt_df, counts_issues_df]
     
     for df in dataframes:
@@ -341,20 +317,16 @@ def generate_lineplot_per_month():
                 
         df['Period'] = periods
         
-        # Converte para uma categoria ordenada para o lineplot não embaralhar o eixo X
         df['MonthLabel'] = pd.Categorical(month_labels, categories=order_labels, ordered=True)
         df.dropna(subset=['Period', 'MonthLabel'], inplace=True)
 
-    # Configuração das cores
     palette_colors = {
         '03/2018 - 02/2020': 'red',
         '03/2020 - 02/2022': 'green',
         '03/2023 - 02/2025': 'blue'
     }
 
-    # ==========================================
-    # 1. CREATED AT PULL REQUESTS
-    # ==========================================
+    # CREATED AT PULL REQUESTS
     print('Creating CREATED AT PULL REQUESTS ordered lineplot...')
     plt.figure(figsize=(16, 8))
     sns.lineplot(
@@ -372,9 +344,7 @@ def generate_lineplot_per_month():
     plt.savefig(save_path_created)
     plt.close()
 
-    # ==========================================
-    # 2. MERGED AT PULL REQUESTS
-    # ==========================================
+    # MERGED AT PULL REQUESTS
     print('Creating MERGED AT PULL REQUESTS ordered lineplot...')
     plt.figure(figsize=(16, 8))
     sns.lineplot(
@@ -392,9 +362,7 @@ def generate_lineplot_per_month():
     plt.savefig(save_path_merged)
     plt.close()
 
-    # ==========================================
-    # 3. ISSUES
-    # ==========================================
+    # CREATED AT ISSUES
     print('Creating ISSUES ordered lineplot...')
     plt.figure(figsize=(16, 8))
     sns.lineplot(
@@ -416,9 +384,9 @@ def generate_lineplot_per_month():
 
 
 def main():
-    # generate_ordered_boxplot_per_month()
-    # generate_boxplot_per_period()
-    # generate_boxplot_per_month()
+    generate_ordered_boxplot_per_month()
+    generate_boxplot_per_period()
+    generate_boxplot_per_month()
     generate_lineplot_per_month()
 
 
