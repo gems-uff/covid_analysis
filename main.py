@@ -2,8 +2,8 @@ import collect
 import filter_by_authors_and_get_xlsx_commits
 import filter_by_commits_prs_issues
 import filter_by_sample_size
-import get_xlsx_prs
-import get_xlsx_issues
+import get_xlsx_prs_github
+import get_xlsx_issues_github
 
 from utils import SAMPLE_SIZE
 
@@ -29,12 +29,12 @@ def main():
 	print("-" * 100)
 
 	print("\nINICIANDO COLETA DE TODOS OS PULL REQUESTS...\n")
-	get_xlsx_prs.main()
+	get_xlsx_prs_github.main()
 	print("\nCOLETA DE PULL REQUESTS FINALIZADA")
 	print("-" * 100)
 
 	print("\nINICIANDO COLETA DE TODAS AS ISSUES...\n")
-	get_xlsx_issues.main()
+	get_xlsx_issues_github.main()
 	print("\nCOLETA DE ISSUES FINALIZADA")
 	print("-" * 100)
 
