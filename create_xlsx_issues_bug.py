@@ -1,7 +1,7 @@
 import pandas as pd
 import re
 
-from utils import ISSUES_CREATEDAT_GROUPED_BY_MONTH_FILE, ISSUES_BUGFIX_GROUPED_BY_MONTH_FILE
+from utils import ISSUES_CREATEDAT_GROUPED_BY_MONTH_FILE, ISSUES_BUG_GROUPED_BY_MONTH_FILE
 
 LABEL_KEYWORDS = [
     "Bug", "kind/bug", "Priority: Critical", "Priority: Medium", "Type-Bug",
@@ -25,13 +25,6 @@ def main():
         print(f"Error: The file '{ISSUES_CREATEDAT_GROUPED_BY_MONTH_FILE}' was not found.")
         return
 
-    df.columns = [str(c).lower().strip() for c in df.columns]
-
-    if 'labels' in df.columns:
-        df['labels'] = df['labels'].fillna('')
-    if 'title' in df.columns:
-        df['title'] = df['title'].fillna('')
-        
     body_col = 'body' if 'body' in df.columns else 'description' if 'description' in df.columns else None
     if body_col:
         df[body_col] = df[body_col].fillna('')
@@ -55,10 +48,10 @@ def main():
     
     bug_issues_df = df[final_condition].copy()
 
-    bug_issues_df.to_excel(ISSUES_BUGFIX_GROUPED_BY_MONTH_FILE, index=False)
+    bug_issues_df.to_excel(ISSUES_BUG_GROUPED_BY_MONTH_FILE, index=False)
     
-    print(f"Filtering complete! Found {len(bug_issues_df)} bugfix issues out of {len(df)} total.")
-    print(f"File '{ISSUES_BUGFIX_GROUPED_BY_MONTH_FILE}' successfully generated!")
+    print(f"Filtering complete! Found {len(bug_issues_df)} bug issues out of {len(df)} total.")
+    print(f"File '{ISSUES_BUG_GROUPED_BY_MONTH_FILE}' successfully generated!")
 
 if __name__ == "__main__":
     main()
