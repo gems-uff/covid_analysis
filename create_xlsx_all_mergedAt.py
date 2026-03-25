@@ -41,7 +41,7 @@ def main():
     all_prs = group_by_month()
     tables = []
 
-    print("Creating all PULL REQUESTS excel...")
+    print("Creating all PULL REQUESTS MERGEDAT excel...")
     for key_folder, dict_months in all_prs.items():
         for month, prs_df in dict_months.items():
             print(f"[prs] Processing: {key_folder} | Month: {month}")

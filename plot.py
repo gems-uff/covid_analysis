@@ -1,12 +1,15 @@
 import pandas as pd
 import matplotlib.pyplot as plt
 import seaborn as sns
+import os
 
 from utils import (
+    REPOS_DIR,
     PRS_CREATEDAT_GROUPED_BY_MONTH_FILE, PRS_MERGEDAT_GROUPED_BY_MONTH_FILE, ISSUES_CREATEDAT_GROUPED_BY_MONTH_FILE, ISSUES_BUG_GROUPED_BY_MONTH_FILE,
-    BOXPLOT_PRS_CREATEDAT_PER_MONTH_FILE, BOXPLOT_PRS_MERGEDAT_PER_MONTH_FILE, BOXPLOT_ISSUES_CREATEDAT_PER_MONTH_FILE, BOXPLOT_ISSUES_BUG_PER_MONTH_FILE,
-    BOXPLOT_PRS_CREATEDAT_PER_PERIOD_FILE, BOXPLOT_PRS_MERGEDAT_PER_PERIOD_FILE, BOXPLOT_ISSUES_CREATEDAT_PER_PERIOD_FILE, BOXPLOT_ISSUES_BUG_PER_PERIOD_FILE,
-    LINEPLOT_PRS_CREATEDAT_PER_MONTH_FILE, LINEPLOT_PRS_MERGEDAT_PER_MONTH_FILE, LINEPLOT_ISSUES_CREATEDAT_PER_MONTH_FILE, LINEPLOT_ISSUES_BUG_PER_MONTH_FILE, LINEPLOT_ISSUES_COMPARISON_PER_MONTH_FILE
+    BOXPLOT_PRS_CREATEDAT_PER_MONTH_FILE, BOXPLOT_PRS_MERGEDAT_PER_MONTH_FILE, BOXPLOT_ISSUES_CREATEDAT_PER_MONTH_FILE, BOXPLOT_ISSUES_BUG_PER_MONTH_FILE, BOXPLOT_NEW_AUTHORS_PER_MONTH_FILE,
+    BOXPLOT_PRS_CREATEDAT_PER_PERIOD_FILE, BOXPLOT_PRS_MERGEDAT_PER_PERIOD_FILE, BOXPLOT_ISSUES_CREATEDAT_PER_PERIOD_FILE, BOXPLOT_ISSUES_BUG_PER_PERIOD_FILE, BOXPLOT_NEW_AUTHORS_PER_PERIOD_FILE,
+    LINEPLOT_PRS_CREATEDAT_PER_MONTH_FILE, LINEPLOT_PRS_MERGEDAT_PER_MONTH_FILE, LINEPLOT_ISSUES_CREATEDAT_PER_MONTH_FILE, LINEPLOT_ISSUES_BUG_PER_MONTH_FILE, LINEPLOT_NEW_AUTHORS_PER_MONTH_FILE,
+    LINEPLOT_ISSUES_COMPARISON_PER_MONTH_FILE
 )
 
 def generate_boxplot_per_month():
@@ -420,6 +423,7 @@ def generate_lineplot_per_month(estimator):
         data=counts_prs_createdAt_df, x='MonthLabel', y='Count', hue='Period',
         palette=palette_colors, marker='o', estimator=estimator, errorbar=None
     )
+    plt.margins(x=0)
     plt.title(f'CREATED AT PULL REQUESTS ({estimator.capitalize()})', fontsize=16)
     plt.xlabel('Evolution (Months relative to the start of the period)', fontsize=12)
     plt.ylabel('Total of Created PRs', fontsize=12)
@@ -439,6 +443,7 @@ def generate_lineplot_per_month(estimator):
         data=counts_prs_mergedAt_df, x='MonthLabel', y='Count', hue='Period',
         palette=palette_colors, marker='o', estimator=estimator, errorbar=None
     )
+    plt.margins(x=0)
     plt.title(f'MERGED AT PULL REQUESTS ({estimator.capitalize()})', fontsize=16)
     plt.xlabel('Evolution (Months relative to the start of the period)', fontsize=12)
     plt.ylabel('Total of Merged PRs', fontsize=12)
@@ -458,6 +463,7 @@ def generate_lineplot_per_month(estimator):
         data=counts_issues_createdAt_df, x='MonthLabel', y='Count', hue='Period',
         palette=palette_colors, marker='o', estimator=estimator, errorbar=None
     )
+    plt.margins(x=0)
     plt.title(f'ISSUES CREATEDAT ({estimator.capitalize()})', fontsize=16)
     plt.xlabel('Evolution (Months relative to the start of the period)', fontsize=12)
     plt.ylabel('Total of Issues (Created At)', fontsize=12)
@@ -477,6 +483,7 @@ def generate_lineplot_per_month(estimator):
         data=counts_issues_bug_df, x='MonthLabel', y='Count', hue='Period',
         palette=palette_colors, marker='o', estimator=estimator, errorbar=None
     )
+    plt.margins(x=0)
     plt.title(f'ISSUES BUG ({estimator.capitalize()})', fontsize=16)
     plt.xlabel('Evolution (Months relative to the start of the period)', fontsize=12)
     plt.ylabel('Total of Issues (Bug)', fontsize=12)
@@ -556,6 +563,7 @@ def generate_issues_comparison_lineplot(estimator):
         data=combined_df, x='MonthLabel', y='Count', hue='Period_Metric',
         palette=palette_colors, marker='o', estimator=estimator, errorbar=None
     )
+    plt.margins(x=0)
     plt.title(f'Comparação ISSUES: Total vs Bugs ({estimator.capitalize()})', fontsize=16)
     plt.xlabel('Evolution (Months relative to the start of the period)', fontsize=12)
     plt.ylabel('Count', fontsize=12)
@@ -573,6 +581,130 @@ def generate_issues_comparison_lineplot(estimator):
     print(f'Comparison lineplot successfully created and saved at: {save_path}')
 
 
+def generate_new_authors_plots(estimator):
+    print('Reading _commits_data.txt files for new authors plots...')
+    data = []
+    
+    with os.scandir(REPOS_DIR) as items:
+        for item in items:
+            if item.is_dir():
+                folder = item.name
+                txt_path = os.path.join(REPOS_DIR, folder, folder + "_commits_data.txt")
+                
+                if os.path.exists(txt_path):
+                    with open(txt_path, 'r', encoding='utf-8') as f:
+                        lines = f.readlines()
+                        if len(lines) > 1:
+                            for line in lines[1:]:
+                                parts = line.strip().split(': ')
+                                if len(parts) == 2:
+                                    data.append({
+                                        'Origin': folder,
+                                        'MonthYear': parts[0],
+                                        'Count': int(parts[1])
+                                    })
+                                    
+    df = pd.DataFrame(data)
+    df['SortDate'] = pd.to_datetime(df['MonthYear'], format='%m/%Y')
+    df = df.sort_values('SortDate')
+
+    print('Creating NEW AUTHORS PER MONTH boxplot...')
+    plt.figure(figsize=(16, 8))
+    sns.boxplot(
+        data=df,
+        x='MonthYear',
+        y='Count',
+        order=df['MonthYear'].unique(),
+        showfliers=False
+    )
+    
+    ordered_months = df['MonthYear'].unique().tolist()
+    
+    if '02/2020' in ordered_months:
+        idx_1 = ordered_months.index('02/2020')
+        plt.axvline(x=idx_1 + 0.5, color='red', linestyle='--', linewidth=2)
+        
+    if '02/2022' in ordered_months:
+        idx_2 = ordered_months.index('02/2022')
+        plt.axvline(x=idx_2 + 0.5, color='red', linestyle='--', linewidth=2)
+        
+    plt.xticks(rotation=90)
+    plt.ylim(bottom=0)
+    plt.title('NEW AUTHORS PER MONTH', fontsize=16)
+    plt.tight_layout()
+    plt.savefig(BOXPLOT_NEW_AUTHORS_PER_MONTH_FILE)
+    plt.close()
+    print('NEW AUTHORS PER MONTH boxplot successfully created!')
+
+    print('Creating NEW AUTHORS by periods boxplot...')
+    bins = [pd.Timestamp.min, pd.Timestamp('2020-03-01'), pd.Timestamp('2022-03-01'), pd.Timestamp.max]
+    labels = ['03/2018 - 02/2020', '03/2020 - 02/2022', '03/2023 - 02/2025']
+    
+    df['Period'] = pd.cut(df['SortDate'], bins=bins, labels=labels, right=False)
+    period_df = df.groupby(['Period', 'Origin'], observed=False)['Count'].sum().reset_index()
+    
+    plt.figure(figsize=(10, 6))
+    sns.boxplot(data=period_df, x='Period', y='Count', order=labels, showfliers=False)
+    plt.title('Total NEW AUTHORS by Period')
+    plt.ylim(bottom=0)
+    plt.tight_layout()
+    plt.savefig(BOXPLOT_NEW_AUTHORS_PER_PERIOD_FILE)
+    plt.close()
+    print('NEW AUTHORS by periods boxplot successfully created!')
+
+    print('Creating NEW AUTHORS ordered lineplots for all estimators...')
+    order_labels = [f"Month {i}" for i in range(1, 25)]
+    periods = []
+    month_labels = []
+    
+    for date in df['SortDate']:
+        if pd.Timestamp('2018-03-01') <= date < pd.Timestamp('2020-03-01'):
+            periods.append('03/2018 - 02/2020')
+            month_idx = (date.year - 2018) * 12 + (date.month - 3) + 1
+            month_labels.append(f"Month {month_idx}")
+        elif pd.Timestamp('2020-03-01') <= date < pd.Timestamp('2022-03-01'):
+            periods.append('03/2020 - 02/2022')
+            month_idx = (date.year - 2020) * 12 + (date.month - 3) + 1
+            month_labels.append(f"Month {month_idx}")
+        elif pd.Timestamp('2023-03-01') <= date < pd.Timestamp('2025-03-01'):
+            periods.append('03/2023 - 02/2025')
+            month_idx = (date.year - 2023) * 12 + (date.month - 3) + 1
+            month_labels.append(f"Month {month_idx}")
+        else:
+            periods.append(None)
+            month_labels.append(None)
+            
+    df['PeriodLine'] = periods
+    df['MonthLabel'] = pd.Categorical(month_labels, categories=order_labels, ordered=True)
+    line_df = df.dropna(subset=['PeriodLine', 'MonthLabel']).copy()
+    
+    palette_colors = {
+        '03/2018 - 02/2020': 'red',
+        '03/2020 - 02/2022': 'green',
+        '03/2023 - 02/2025': 'blue'
+    }
+    
+    plt.figure(figsize=(16, 8))
+    sns.lineplot(
+        data=line_df, x='MonthLabel', y='Count', hue='PeriodLine',
+        palette=palette_colors, marker='o', estimator=estimator, errorbar=None
+    )
+    plt.margins(x=0)
+    plt.title(f'NEW AUTHORS ({estimator.capitalize()})', fontsize=16)
+    plt.xlabel('Evolution (Months relative to the start of the period)', fontsize=12)
+    plt.ylabel('Total of New Authors', fontsize=12)
+    plt.xticks(rotation=45)
+    plt.grid(True, linestyle='--', alpha=0.6)
+    plt.legend(title='Periods')
+    plt.ylim(bottom=0)
+    plt.tight_layout()
+    save_path_line = LINEPLOT_NEW_AUTHORS_PER_MONTH_FILE[:-4] + f' ({estimator}).png'
+    plt.savefig(save_path_line)
+    plt.close()
+        
+    print('All NEW AUTHORS lineplots successfully created!')
+
+
 def main():
     generate_ordered_boxplot_per_month()
     generate_boxplot_per_period()
@@ -583,6 +715,9 @@ def main():
     generate_issues_comparison_lineplot('median')
     generate_issues_comparison_lineplot('mean')
     generate_issues_comparison_lineplot('sum')
+    generate_new_authors_plots('median')
+    generate_new_authors_plots('mean')
+    generate_new_authors_plots('sum')
 
 
 if __name__ == "__main__":

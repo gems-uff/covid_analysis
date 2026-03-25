@@ -4,6 +4,7 @@ import pandas as pd
 BASE_DIR = os.path.dirname(os.path.realpath(__file__))
 RESOURCES_DIR = BASE_DIR + os.sep + 'resources'
 REPOS_DIR = RESOURCES_DIR + os.sep + 'repos'
+PLOTS_DIR = RESOURCES_DIR + os.sep + 'plots'
 
 TEST_FILE = RESOURCES_DIR + os.sep + 'test_projects.xlsx'
 PROJECTS_FILE = RESOURCES_DIR + os.sep + 'all_projects.xlsx'
@@ -18,20 +19,23 @@ SUCCESSFUL_CLONES_FILE = RESOURCES_DIR + os.sep + 'successful_clones.txt'
 SUCCESSFUL_PRS_FILE = RESOURCES_DIR + os.sep + 'successful_prs.txt'
 SUCCESSFUL_ISSUES_FILE = RESOURCES_DIR + os.sep + 'successful_issues.txt'
 
-PLOTS_DIR = RESOURCES_DIR + os.sep + 'plots'
 BOXPLOT_PRS_CREATEDAT_PER_MONTH_FILE = PLOTS_DIR + os.sep + 'boxplot_prs_createdAt_per_month.png'
 BOXPLOT_PRS_MERGEDAT_PER_MONTH_FILE = PLOTS_DIR + os.sep + 'boxplot_prs_mergedAt_per_month.png'
 BOXPLOT_ISSUES_CREATEDAT_PER_MONTH_FILE = PLOTS_DIR + os.sep + 'boxplot_issues_createdAt_per_month.png'
 BOXPLOT_ISSUES_BUG_PER_MONTH_FILE = PLOTS_DIR + os.sep + 'boxplot_issues_bug_per_month.png'
+BOXPLOT_NEW_AUTHORS_PER_MONTH_FILE = PLOTS_DIR + os.sep + 'boxplot_new_authors_per_month.png'
 BOXPLOT_PRS_CREATEDAT_PER_PERIOD_FILE = PLOTS_DIR + os.sep + 'boxplot_prs_createdAt_per_period.png'
 BOXPLOT_PRS_MERGEDAT_PER_PERIOD_FILE = PLOTS_DIR + os.sep + 'boxplot_prs_mergedAt_per_period.png'
 BOXPLOT_ISSUES_CREATEDAT_PER_PERIOD_FILE = PLOTS_DIR + os.sep + 'boxplot_issues_createdAt_per_period.png'
 BOXPLOT_ISSUES_BUG_PER_PERIOD_FILE = PLOTS_DIR + os.sep + 'boxplot_issues_bug_per_period.png'
+BOXPLOT_NEW_AUTHORS_PER_PERIOD_FILE = PLOTS_DIR + os.sep + 'boxplot_new_authors_per_period.png'
 LINEPLOT_PRS_CREATEDAT_PER_MONTH_FILE = PLOTS_DIR + os.sep + 'lineplot_prs_createdAt_per_month.png'
 LINEPLOT_PRS_MERGEDAT_PER_MONTH_FILE = PLOTS_DIR + os.sep + 'lineplot_prs_mergedAt_per_month.png'
 LINEPLOT_ISSUES_CREATEDAT_PER_MONTH_FILE = PLOTS_DIR + os.sep + 'lineplot_issues_createdAt_per_month.png'
 LINEPLOT_ISSUES_BUG_PER_MONTH_FILE = PLOTS_DIR + os.sep + 'lineplot_issues_bug_per_month.png'
+LINEPLOT_NEW_AUTHORS_PER_MONTH_FILE = PLOTS_DIR + os.sep + 'lineplot_new_authors_per_month.png'
 LINEPLOT_ISSUES_COMPARISON_PER_MONTH_FILE = PLOTS_DIR + os.sep + 'lineplot_issues_comparison_per_month.png'
+
 
 METRICS_DIR = RESOURCES_DIR + os.sep + 'metrics'
 
