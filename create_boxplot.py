@@ -3,7 +3,7 @@ import matplotlib.pyplot as plt
 import seaborn as sns
 
 from utils import (
-    PRS_CREATEDAT_GROUPED_BY_MONTH_FILE, PRS_MERGEDAT_GROUPED_BY_MONTH_FILE, ISSUES_GROUPED_BY_MONTH_FILE,
+    PRS_CREATEDAT_GROUPED_BY_MONTH_FILE, PRS_MERGEDAT_GROUPED_BY_MONTH_FILE, ISSUES_CREATEDAT_GROUPED_BY_MONTH_FILE,
     BOXPLOT_PRS_CREATEDAT_PER_MONTH_FILE, BOXPLOT_PRS_MERGEDAT_PER_MONTH_FILE, BOXPLOT_ISSUES_CREATEDAT_PER_MONTH_FILE,
     BOXPLOT_PRS_CREATEDAT_PER_PERIOD_FILE, BOXPLOT_PRS_MERGEDAT_PER_PERIOD_FILE, BOXPLOT_ISSUES_CREATEDAT_PER_PERIOD_FILE,
     LINEPLOT_PRS_CREATEDAT_PER_MONTH_FILE, LINEPLOT_PRS_MERGEDAT_PER_MONTH_FILE, LINEPLOT_ISSUES_CREATEDAT_PER_MONTH_FILE
@@ -15,7 +15,7 @@ def generate_boxplot_per_month():
     print('Reading excels...')
     prs_createdAt_df = pd.read_excel(PRS_CREATEDAT_GROUPED_BY_MONTH_FILE)
     prs_mergedAt_df = pd.read_excel(PRS_MERGEDAT_GROUPED_BY_MONTH_FILE)
-    issues_df = pd.read_excel(ISSUES_GROUPED_BY_MONTH_FILE)
+    issues_df = pd.read_excel(ISSUES_CREATEDAT_GROUPED_BY_MONTH_FILE)
 
     counts_prs_createdAt_df = prs_createdAt_df.groupby(['MonthYear', 'Origin']).size().reset_index(name='Count')
     counts_prs_mergedAt_df = prs_mergedAt_df.groupby(['MonthYear', 'Origin']).size().reset_index(name='Count')
@@ -54,6 +54,7 @@ def generate_boxplot_per_month():
         plt.axvline(x=idx_2 + 0.5, color='red', linestyle='--', linewidth=2)
 
     plt.xticks(rotation=90)
+    plt.ylim(bottom=0)
     plt.tight_layout()
 
     print('Saving CREATED AT PULL REQUESTS boxplot...')
@@ -83,6 +84,7 @@ def generate_boxplot_per_month():
         plt.axvline(x=idx_2 + 0.5, color='red', linestyle='--', linewidth=2)
 
     plt.xticks(rotation=90)
+    plt.ylim(bottom=0)
     plt.tight_layout()
 
     print('Saving MERGED AT PULL REQUESTS boxplot...')
@@ -91,7 +93,7 @@ def generate_boxplot_per_month():
     print('MERGED AT PULL REQUESTS boxplot succesfully created!')
     plt.close()
 
-    #ISSUES
+    # ISSUES
     print('Creating ISSUES bloxplot...')
     plt.figure(figsize=(16, 8))
 
@@ -112,6 +114,7 @@ def generate_boxplot_per_month():
         plt.axvline(x=idx_2 + 0.5, color='red', linestyle='--', linewidth=2)
 
     plt.xticks(rotation=90)
+    plt.ylim(bottom=0)
     plt.tight_layout()
 
     print('Saving ISSUES boxplot...')
@@ -125,7 +128,7 @@ def generate_boxplot_per_period():
     print('Reading excels for the 3-period boxplots...')
     prs_createdAt_df = pd.read_excel(PRS_CREATEDAT_GROUPED_BY_MONTH_FILE)
     prs_mergedAt_df = pd.read_excel(PRS_MERGEDAT_GROUPED_BY_MONTH_FILE)
-    issues_df = pd.read_excel(ISSUES_GROUPED_BY_MONTH_FILE)
+    issues_df = pd.read_excel(ISSUES_CREATEDAT_GROUPED_BY_MONTH_FILE)
 
     prs_createdAt_df['SortDate'] = pd.to_datetime(prs_createdAt_df['MonthYear'], format='%m/%Y')
     prs_mergedAt_df['SortDate'] = pd.to_datetime(prs_mergedAt_df['MonthYear'], format='%m/%Y')
@@ -147,6 +150,7 @@ def generate_boxplot_per_period():
     plt.figure(figsize=(10, 6))
     sns.boxplot(data=counts_prs_createdAt_df, x='Period', y='Count', order=labels, showfliers=False)
     plt.title('Total CREATED AT PULL REQUESTS per Repository by Period')
+    plt.ylim(bottom=0)
     plt.tight_layout()
     save_path_created = BOXPLOT_PRS_CREATEDAT_PER_PERIOD_FILE
     plt.savefig(save_path_created)
@@ -158,6 +162,7 @@ def generate_boxplot_per_period():
     plt.figure(figsize=(10, 6))
     sns.boxplot(data=counts_prs_mergedAt_df, x='Period', y='Count', order=labels, showfliers=False)
     plt.title('Total MERGED AT PULL REQUESTS per Repository by Period')
+    plt.ylim(bottom=0)
     plt.tight_layout()
     save_path_merged = BOXPLOT_PRS_MERGEDAT_PER_PERIOD_FILE
     plt.savefig(save_path_merged)
@@ -169,6 +174,7 @@ def generate_boxplot_per_period():
     plt.figure(figsize=(10, 6))
     sns.boxplot(data=counts_issues_df, x='Period', y='Count', order=labels, showfliers=False)
     plt.title('Total ISSUES per Repository by Period')
+    plt.ylim(bottom=0)
     plt.tight_layout()
     save_path_issues = BOXPLOT_ISSUES_CREATEDAT_PER_PERIOD_FILE
     plt.savefig(save_path_issues)
@@ -182,7 +188,7 @@ def generate_ordered_boxplot_per_month():
     print('Reading excels for ordered grouped boxplots...')
     prs_createdAt_df = pd.read_excel(PRS_CREATEDAT_GROUPED_BY_MONTH_FILE)
     prs_mergedAt_df = pd.read_excel(PRS_MERGEDAT_GROUPED_BY_MONTH_FILE)
-    issues_df = pd.read_excel(ISSUES_GROUPED_BY_MONTH_FILE)
+    issues_df = pd.read_excel(ISSUES_CREATEDAT_GROUPED_BY_MONTH_FILE)
 
     counts_prs_createdAt_df = prs_createdAt_df.groupby(['MonthYear', 'Origin']).size().reset_index(name='Count')
     counts_prs_mergedAt_df = prs_mergedAt_df.groupby(['MonthYear', 'Origin']).size().reset_index(name='Count')
@@ -237,6 +243,7 @@ def generate_ordered_boxplot_per_month():
     plt.ylabel('Count', fontsize=12)
     plt.xticks(rotation=0)
     plt.legend(title='Períodos')
+    plt.ylim(bottom=0)
     plt.tight_layout()
     save_path_created = BOXPLOT_PRS_CREATEDAT_PER_MONTH_FILE[:-4] + " (ordered).png"
     plt.savefig(save_path_created)
@@ -254,6 +261,7 @@ def generate_ordered_boxplot_per_month():
     plt.ylabel('Count', fontsize=12)
     plt.xticks(rotation=0)
     plt.legend(title='Períodos')
+    plt.ylim(bottom=0)
     plt.tight_layout()
     save_path_merged = BOXPLOT_PRS_MERGEDAT_PER_MONTH_FILE[:-4] + " (ordered).png"
     plt.savefig(save_path_merged)
@@ -271,6 +279,7 @@ def generate_ordered_boxplot_per_month():
     plt.ylabel('Count', fontsize=12)
     plt.xticks(rotation=0)
     plt.legend(title='Períodos')
+    plt.ylim(bottom=0)
     plt.tight_layout()
     save_path_issues = BOXPLOT_ISSUES_CREATEDAT_PER_MONTH_FILE[:-4] + " (ordered).png"
     plt.savefig(save_path_issues)
@@ -279,11 +288,11 @@ def generate_ordered_boxplot_per_month():
     print('All ordered grouped boxplots successfully created!')
 
 
-def generate_lineplot_per_month():
+def generate_lineplot_per_month(estimator):
     print('Reading excels for ordered lineplots...')
     prs_createdAt_df = pd.read_excel(PRS_CREATEDAT_GROUPED_BY_MONTH_FILE)
     prs_mergedAt_df = pd.read_excel(PRS_MERGEDAT_GROUPED_BY_MONTH_FILE)
-    issues_df = pd.read_excel(ISSUES_GROUPED_BY_MONTH_FILE)
+    issues_df = pd.read_excel(ISSUES_CREATEDAT_GROUPED_BY_MONTH_FILE)
 
     counts_prs_createdAt_df = prs_createdAt_df.groupby(['MonthYear', 'Origin']).size().reset_index(name='Count')
     counts_prs_mergedAt_df = prs_mergedAt_df.groupby(['MonthYear', 'Origin']).size().reset_index(name='Count')
@@ -333,7 +342,7 @@ def generate_lineplot_per_month():
     plt.figure(figsize=(16, 8))
     sns.lineplot(
         data=counts_prs_createdAt_df, x='MonthLabel', y='Count', hue='Period',
-        palette=palette_colors, marker='o', estimator='sum', errorbar=None
+        palette=palette_colors, marker='o', estimator=estimator, errorbar=None
     )
     plt.title('CREATED AT PULL REQUESTS: Tendência do n-ésimo mês (Volume Total)', fontsize=16)
     plt.xlabel('Evolução (Mês relativo ao início do período)', fontsize=12)
@@ -341,8 +350,9 @@ def generate_lineplot_per_month():
     plt.xticks(rotation=45)
     plt.grid(True, linestyle='--', alpha=0.6)
     plt.legend(title='Períodos')
+    plt.ylim(bottom=0)
     plt.tight_layout()
-    save_path_created = LINEPLOT_PRS_CREATEDAT_PER_MONTH_FILE
+    save_path_created = LINEPLOT_PRS_CREATEDAT_PER_MONTH_FILE[:-4] + f' ({estimator}).png'
     plt.savefig(save_path_created)
     plt.close()
 
@@ -351,7 +361,7 @@ def generate_lineplot_per_month():
     plt.figure(figsize=(16, 8))
     sns.lineplot(
         data=counts_prs_mergedAt_df, x='MonthLabel', y='Count', hue='Period',
-        palette=palette_colors, marker='o', estimator='sum', errorbar=None
+        palette=palette_colors, marker='o', estimator=estimator, errorbar=None
     )
     plt.title('MERGED AT PULL REQUESTS: Tendência do n-ésimo mês (Volume Total)', fontsize=16)
     plt.xlabel('Evolução (Mês relativo ao início do período)', fontsize=12)
@@ -359,8 +369,9 @@ def generate_lineplot_per_month():
     plt.xticks(rotation=45)
     plt.grid(True, linestyle='--', alpha=0.6)
     plt.legend(title='Períodos')
+    plt.ylim(bottom=0)
     plt.tight_layout()
-    save_path_merged = LINEPLOT_PRS_MERGEDAT_PER_MONTH_FILE
+    save_path_merged = LINEPLOT_PRS_MERGEDAT_PER_MONTH_FILE[:-4] + f' ({estimator}).png'
     plt.savefig(save_path_merged)
     plt.close()
 
@@ -369,7 +380,7 @@ def generate_lineplot_per_month():
     plt.figure(figsize=(16, 8))
     sns.lineplot(
         data=counts_issues_df, x='MonthLabel', y='Count', hue='Period',
-        palette=palette_colors, marker='o', estimator='sum', errorbar=None
+        palette=palette_colors, marker='o', estimator=estimator, errorbar=None
     )
     plt.title('ISSUES: Tendência do n-ésimo mês (Volume Total)', fontsize=16)
     plt.xlabel('Evolução (Mês relativo ao início do período)', fontsize=12)
@@ -377,8 +388,9 @@ def generate_lineplot_per_month():
     plt.xticks(rotation=45)
     plt.grid(True, linestyle='--', alpha=0.6)
     plt.legend(title='Períodos')
+    plt.ylim(bottom=0)
     plt.tight_layout()
-    save_path_issues = LINEPLOT_ISSUES_CREATEDAT_PER_MONTH_FILE
+    save_path_issues = LINEPLOT_ISSUES_CREATEDAT_PER_MONTH_FILE[:-4] + f' ({estimator}).png'
     plt.savefig(save_path_issues)
     plt.close()
 
@@ -386,10 +398,10 @@ def generate_lineplot_per_month():
 
 
 def main():
-    generate_ordered_boxplot_per_month()
-    generate_boxplot_per_period()
-    generate_boxplot_per_month()
-    generate_lineplot_per_month()
+    # generate_ordered_boxplot_per_month()
+    # generate_boxplot_per_period()
+    # generate_boxplot_per_month()
+    generate_lineplot_per_month('median') # mean or median or sum
 
 
 if __name__ == "__main__":

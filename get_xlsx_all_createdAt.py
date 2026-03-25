@@ -1,4 +1,4 @@
-from utils import REPOS_DIR, SAMPLE_SIZE, PRS_CREATEDAT_GROUPED_BY_MONTH_FILE, ISSUES_GROUPED_BY_MONTH_FILE
+from utils import REPOS_DIR, SAMPLE_SIZE, PRS_CREATEDAT_GROUPED_BY_MONTH_FILE, ISSUES_CREATEDAT_GROUPED_BY_MONTH_FILE
 import os
 import pandas as pd
 from collections import defaultdict
@@ -77,7 +77,7 @@ def main():
 
     final_issues_df = pd.concat(tables, ignore_index=True)
     final_issues_df = final_issues_df.sort_values(by=['Origin', 'createdAt'])
-    final_issues_df.to_excel(ISSUES_GROUPED_BY_MONTH_FILE, index=False)
+    final_issues_df.to_excel(ISSUES_CREATEDAT_GROUPED_BY_MONTH_FILE, index=False)
 
     print(f"File 'issues_grouped_by_month.xlsx' succesfully created!")
     
