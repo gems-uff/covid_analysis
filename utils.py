@@ -16,9 +16,11 @@ PRS_MERGEDAT_GROUPED_BY_MONTH_FILE = RESOURCES_DIR + os.sep + 'prs_mergedAt_grou
 ISSUES_CREATEDAT_GROUPED_BY_MONTH_FILE = RESOURCES_DIR + os.sep + 'issues_createdAt_grouped_by_month.xlsx'
 ISSUES_BUG_GROUPED_BY_MONTH_FILE = RESOURCES_DIR + os.sep + 'issues_bug_grouped_by_month.xlsx'
 ALL_NEW_AUTHORS_PER_PERIOD_FILE = RESOURCES_DIR + os.sep + 'all_new_authors_per_period.xlsx'
+ALL_NEW_AUTHORS_PER_MONTH_FILE = RESOURCES_DIR + os.sep + 'all_new_authors_per_month.xlsx'
 SUCCESSFUL_CLONES_FILE = RESOURCES_DIR + os.sep + 'successful_clones.txt'
 SUCCESSFUL_PRS_FILE = RESOURCES_DIR + os.sep + 'successful_prs.txt'
 SUCCESSFUL_ISSUES_FILE = RESOURCES_DIR + os.sep + 'successful_issues.txt'
+SUCCESSFUL_COMMITS_FILE = RESOURCES_DIR + os.sep + 'successful_commits.txt'
 
 BOXPLOT_PRS_CREATEDAT_PER_MONTH_FILE = PLOTS_DIR + os.sep + 'boxplot_prs_createdAt_per_month.png'
 BOXPLOT_PRS_MERGEDAT_PER_MONTH_FILE = PLOTS_DIR + os.sep + 'boxplot_prs_mergedAt_per_month.png'

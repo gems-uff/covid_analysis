@@ -2,9 +2,11 @@ import os
 import pandas as pd
 import json
 
-from utils import REPOS_DIR, SAMPLE_SIZE, ALL_NEW_AUTHORS_PER_PERIOD_FILE
+from utils import REPOS_DIR, SAMPLE_SIZE, ALL_NEW_AUTHORS_PER_PERIOD_FILE, ALL_NEW_AUTHORS_PER_MONTH_FILE
 
 all_repos = []
+all_repos_months = []
+
 with os.scandir(REPOS_DIR) as items:
     i = 0
     for item in items:
@@ -29,5 +31,14 @@ with os.scandir(REPOS_DIR) as items:
             
             all_repos.append(repo_record)
 
+            months = data.get("new_authors_per_month", {})
+            repo_month_record = {"Repository": folder}
+            repo_month_record.update(months)
+            all_repos_months.append(repo_month_record)
+
     repositories_table = pd.DataFrame(all_repos)
     repositories_table.to_excel(ALL_NEW_AUTHORS_PER_PERIOD_FILE, index=False)
+
+    repositories_months_table = pd.DataFrame(all_repos_months)
+    repositories_months_table.fillna(0, inplace=True)
+    repositories_months_table.to_excel(ALL_NEW_AUTHORS_PER_MONTH_FILE, index=False)

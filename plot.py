@@ -711,13 +711,10 @@ def main():
     generate_boxplot_per_month()
     generate_lineplot_per_month('median')
     generate_lineplot_per_month('mean')
-    generate_lineplot_per_month('sum')
     generate_issues_comparison_lineplot('median')
     generate_issues_comparison_lineplot('mean')
-    generate_issues_comparison_lineplot('sum')
     generate_new_authors_plots('median')
     generate_new_authors_plots('mean')
-    generate_new_authors_plots('sum')
 
 
 if __name__ == "__main__":

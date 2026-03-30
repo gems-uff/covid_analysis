@@ -2,7 +2,8 @@ import os
 import json
 import pandas as pd
 
-from utils import SAMPLE_SIZE, REPOS_DIR
+from utils import SAMPLE_SIZE, REPOS_DIR, SUCCESSFUL_COMMITS_FILE
+
 
 def get_custom_period(date):
     if pd.Timestamp('2018-03-01') <= date < pd.Timestamp('2020-03-01'):
@@ -21,10 +22,19 @@ def process_repo_commits():
 
     with os.scandir(REPOS_DIR) as items:
         i = 0
+
+        with open(SUCCESSFUL_COMMITS_FILE, 'r') as file:
+            processed = {line.strip() for line in file}
+
         for item in items:
             if item.is_dir():
                 folder = item.name
                 i += 1
+
+                if folder in processed:
+                    print(f'Skipped {folder}. Already processed!')
+                    continue
+
                 print(f"[{i}/{SAMPLE_SIZE}] Processing: {folder}")
 
                 excel_path = os.path.join(REPOS_DIR, folder, folder + "_commits.xlsx")
@@ -75,6 +85,9 @@ def process_repo_commits():
                 with open(json_path, 'w', encoding='utf-8') as f:
                     json.dump(output_data, f, indent=4)
 
+                with open(SUCCESSFUL_COMMITS_FILE, "a") as file:
+                    file.write(f"{folder}\n")
+                
 def main():
     print("Starting commit analysis...")
     process_repo_commits()
