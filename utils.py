@@ -5,6 +5,7 @@ BASE_DIR = os.path.dirname(os.path.realpath(__file__))
 RESOURCES_DIR = BASE_DIR + os.sep + 'resources'
 REPOS_DIR = RESOURCES_DIR + os.sep + 'repos'
 PLOTS_DIR = RESOURCES_DIR + os.sep + 'plots'
+ANALYSIS_DIR = RESOURCES_DIR + os.sep + 'analysis'
 
 TEST_FILE = RESOURCES_DIR + os.sep + 'test_projects.xlsx'
 PROJECTS_FILE = RESOURCES_DIR + os.sep + 'all_projects.xlsx'
@@ -15,12 +16,22 @@ PRS_CREATEDAT_GROUPED_BY_MONTH_FILE = RESOURCES_DIR + os.sep + 'prs_createdAt_gr
 PRS_MERGEDAT_GROUPED_BY_MONTH_FILE = RESOURCES_DIR + os.sep + 'prs_mergedAt_grouped_by_month.xlsx'
 ISSUES_CREATEDAT_GROUPED_BY_MONTH_FILE = RESOURCES_DIR + os.sep + 'issues_createdAt_grouped_by_month.xlsx'
 ISSUES_BUG_GROUPED_BY_MONTH_FILE = RESOURCES_DIR + os.sep + 'issues_bug_grouped_by_month.xlsx'
-ALL_NEW_AUTHORS_PER_PERIOD_FILE = RESOURCES_DIR + os.sep + 'all_new_authors_per_period.xlsx'
-ALL_NEW_AUTHORS_PER_MONTH_FILE = RESOURCES_DIR + os.sep + 'all_new_authors_per_month.xlsx'
+
 SUCCESSFUL_CLONES_FILE = RESOURCES_DIR + os.sep + 'successful_clones.txt'
 SUCCESSFUL_PRS_FILE = RESOURCES_DIR + os.sep + 'successful_prs.txt'
 SUCCESSFUL_ISSUES_FILE = RESOURCES_DIR + os.sep + 'successful_issues.txt'
 SUCCESSFUL_COMMITS_FILE = RESOURCES_DIR + os.sep + 'successful_commits.txt'
+
+ALL_NEW_AUTHORS_PER_PERIOD_FILE = ANALYSIS_DIR + os.sep + 'all_new_authors_per_period.xlsx'
+ALL_NEW_AUTHORS_PER_MONTH_FILE = ANALYSIS_DIR + os.sep + 'all_new_authors_per_month.xlsx'
+ALL_PRS_CREATEDAT_PER_PERIOD_FILE = ANALYSIS_DIR + os.sep + 'all_prs_createdAt_per_period.xlsx'
+ALL_PRS_CREATEDAT_PER_MONTH_FILE = ANALYSIS_DIR + os.sep + 'all_prs_createdAt_per_month.xlsx'
+ALL_PRS_MERGEDAT_PER_PERIOD_FILE = ANALYSIS_DIR + os.sep + 'all_prs_mergedAt_per_period.xlsx'
+ALL_PRS_MERGEDAT_PER_MONTH_FILE = ANALYSIS_DIR + os.sep + 'all_prs_mergedAt_per_month.xlsx'
+ALL_ISSUES_CREATEDAT_PER_PERIOD_FILE = ANALYSIS_DIR + os.sep + 'all_issues_createdAt_per_period.xlsx'
+ALL_ISSUES_CREATEDAT_PER_MONTH_FILE = ANALYSIS_DIR + os.sep + 'all_issues_createdAt_per_month.xlsx'
+ALL_ISSUES_BUG_PER_PERIOD_FILE = ANALYSIS_DIR + os.sep + 'all_issues_bug_per_period.xlsx'
+ALL_ISSUES_BUG_PER_MONTH_FILE = ANALYSIS_DIR + os.sep + 'all_issues_bug_per_month.xlsx'
 
 BOXPLOT_PRS_CREATEDAT_PER_MONTH_FILE = PLOTS_DIR + os.sep + 'boxplot_prs_createdAt_per_month.png'
 BOXPLOT_PRS_MERGEDAT_PER_MONTH_FILE = PLOTS_DIR + os.sep + 'boxplot_prs_mergedAt_per_month.png'
@@ -38,9 +49,6 @@ LINEPLOT_ISSUES_CREATEDAT_PER_MONTH_FILE = PLOTS_DIR + os.sep + 'lineplot_issues
 LINEPLOT_ISSUES_BUG_PER_MONTH_FILE = PLOTS_DIR + os.sep + 'lineplot_issues_bug_per_month.png'
 LINEPLOT_NEW_AUTHORS_PER_MONTH_FILE = PLOTS_DIR + os.sep + 'lineplot_new_authors_per_month.png'
 LINEPLOT_ISSUES_COMPARISON_PER_MONTH_FILE = PLOTS_DIR + os.sep + 'lineplot_issues_comparison_per_month.png'
-
-
-METRICS_DIR = RESOURCES_DIR + os.sep + 'metrics'
 
 GITHUB_URL = 'https://github.com'
 GITHUB_GRAPHQL_URL = 'https://api.github.com/graphql'
