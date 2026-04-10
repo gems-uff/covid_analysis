@@ -706,7 +706,7 @@ def generate_new_authors_plots(estimator):
 
 
 def main():
-    generate_ordered_boxplot_per_month()
+    # generate_ordered_boxplot_per_month()
     generate_boxplot_per_period()
     generate_boxplot_per_month()
     generate_lineplot_per_month('median')
