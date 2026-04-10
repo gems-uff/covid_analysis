@@ -5,7 +5,7 @@ import pandas as pd
 import re
 import time
 
-from utils import FILTERED_BY_AUTHORS_FILE, FILTERED_BY_SAMPLE_SIZE_FILE, FILTERED_BY_COMMITS_PRS_ISSUES_FILE, PROJECTS_FILE, GITHUB_URL, REPOS_DIR, SUCCESSFUL_CLONES_FILE, SAMPLE_SIZE, save, load
+from utils import FILTERED_BY_AUTHORS_FILE, FILTERED_BY_SAMPLE_SIZE_FILE, GITHUB_URL, REPOS_DIR, SUCCESSFUL_CLONES_FILE, save, load
 
 
 def count_unique_authors(repo_path):
@@ -100,18 +100,18 @@ def on_rm_error(func, path, exc_info):
 
 
 def filter_by_authors(repos):
-    filtered_repos = FILTERED_BY_AUTHORS_FILE
+    # filtered_repos = FILTERED_BY_AUTHORS_FILE
 
     try:
         df = pd.read_excel(repos)
     except FileNotFoundError:
-        print(f"Arquivo {repos} não encontrado!")
+        print(f"File {repos} not found!")
         return
 
     with open(SUCCESSFUL_CLONES_FILE, "r") as file:
         processed = {line.strip() for line in file}
     
-    keep_rows = load(filtered_repos) if os.path.exists(filtered_repos) else dict()
+    # keep_rows = load(filtered_repos) if os.path.exists(filtered_repos) else dict()
 
     repo_count = 0
     for _, row in df.iterrows():
@@ -137,7 +137,7 @@ def filter_by_authors(repos):
             num_authors = count_unique_authors(clone_dir)
 
             if num_authors >= 10:
-                keep_rows[repo_name] = row.to_dict()
+                # keep_rows[repo_name] = row.to_dict()
                 commits = extract_commits(clone_dir, repo_name)
                 df_commits = pd.DataFrame(commits)
 
@@ -167,10 +167,10 @@ def filter_by_authors(repos):
                 del repo
             import gc
             gc.collect()
-            save(keep_rows, filtered_repos)
+            # save(keep_rows, filtered_repos)
             remove_dir(clone_dir)
 
-    print(f"{len(keep_rows)} filtered projects from {repos} saved to {filtered_repos}")
+    # print(f"{len(keep_rows)} filtered projects from {repos} saved to {filtered_repos}")
 
 
 def main():
