@@ -1,0 +1,304 @@
+\documentclass[article,a4paper,12pt,brazil,sumario=tradicional]{abntex2}
+\usepackage{titlesec}
+\usepackage{enumitem}
+
+\setcounter{secnumdepth}{4}
+
+\titleformat{\paragraph}
+{\normalfont\normalsize}{\theparagraph}{1em}{}
+
+\usepackage{array}
+\usepackage{subfig}
+\usepackage[utf8]{inputenc}
+\usepackage{indentfirst}
+\usepackage{hyperref}
+\usepackage[hyphenbreaks]{breakurl}
+\usepackage[alf,abnt-etal-text=it]{abntex2cite}
+\usepackage[brazil]{babel}
+\usepackage[space]{grffile}
+\graphicspath{ {./images/} }
+\setlength{\parindent}{3em}
+
+\newcolumntype{C}[1]{>{\centering\arraybackslash\hspace{0pt}}p{#1}}
+
+\setlrmarginsandblock{3cm}{3cm}{*}
+\setulmarginsandblock{3cm}{2cm}{*}
+\checkandfixthelayout
+
+\titleformat{\section}{\normalfont\normalsize\bfseries}{\thesection.}{1em}{\MakeUppercase}
+\titleformat{\subsection}{\normalfont\normalsize}{\thesubsection.}{1em}{\MakeUppercase}
+\titleformat{\subsubsection}{\normalfont\normalsize\bfseries}{\thesubsubsection.}{1em}{}
+
+\renewenvironment{quotation}
+  {\small\list{}{\rightmargin=0cm \leftmargin=2cm}%
+   \item\relax}
+  {\endlist}
+  
+\hypersetup{%
+    pdfborder = {0 0 0}
+}
+
+% \title{ {\Large Título em português\footnote{Trabalho de conclusão de curso apresentado ao curso de Bacharelado em Ciência da Computação da Universidade Federal Fluminense como requisito parcial para conclusão do curso.}\\\\
+% \vspace{.2} 
+% \textit{Título em inglês}\\}}
+
+% \date{ }
+\renewcommand{\imprimircapa}{%
+\begin{capa}%
+ \center
+  \ABNTEXchapterfont\large\imprimirinstituicao
+   \vfill
+    \ABNTEXchapterfont\large\imprimirautor
+    \vfill
+    \begin{center}
+    \ABNTEXchapterfont\bfseries\LARGE\imprimirtitulo
+    \vfill
+    \end{center}
+    
+    \large\imprimirlocal
+    
+    \large\imprimirdata
+\end{capa}
+}
+\makeatletter
+\renewcommand{\folhaderostocontent}{
+    \begin{center}
+      {\abntex@ifnotempty{\imprimirinstituicao}{\imprimirinstituicao
+        \vspace*{\fill}}}
+        
+        {\imprimirautor}
+        \vspace*{\fill}\vspace*{\fill}
+        \begin{center}
+            \imprimirtitulo
+        \end{center}
+        \vspace*{\fill}
+        \abntex@ifnotempty{\imprimirpreambulo}{%
+            \hspace{.45\textwidth}
+            \begin{minipage}{.5\textwidth}
+                \SingleSpacing
+                \imprimirpreambulo
+            \end{minipage}%
+            \vspace*{\fill}
+        }%  
+        %{\abntex@ifnotempty{\imprimirinstituicao}{\imprimirinstituicao
+        %\vspace*{\fill}}}
+        
+        \vspace*{\fill}
+        {\large\imprimirlocal}
+        \par
+        {\large\imprimirdata}
+        \vspace*{1cm}
+    \end{center}
+}
+\makeatother
+
+\titulo{O IMPACTO DA PANDEMIA NA COLABORAÇÃO EM PROJETOS DE SOFTWARE DE CÓDIGO ABERTO}
+\autor{PEDRO TRINKENREICH HENRIQUE}
+\local{Niterói}
+\data{2026}
+\orientador[Orientador ou Orientadora: ]{Prof. ou Profa. Leonardo Gresta Paulino Murta}
+\instituicao{%
+  UNIVERSIDADE FEDERAL FLUMINENSE
+  \par
+  INSTITUTO DE COMPUTAÇÃO
+  \par
+  DEPARTAMENTO DE CIÊNCIA DA COMPUTAÇÃO}
+\tipotrabalho{Trabalho de Conclusão de Curso}
+% O preambulo deve conter o tipo do trabalho, o objetivo, 
+% o nome da instituição e a área de concentração 
+\preambulo{Trabalho de Conclusão de Curso submetido ao Departamento de Ciência da Computação da Universidade Federal Fluminense como requisito parcial para a obtenção do título de Bacharel em Ciência da Computação.}
+
+\begin{document}
+
+%\imprimircapa
+
+\imprimirfolhaderosto*
+
+%\input{elementos-pretextuais/errata}
+\input{elementos-pretextuais/folha-aprovacao}
+\pagebreak
+\input{elementos-pretextuais/ficha-catalografica}
+
+\pagebreak
+\textual
+\begin{center}
+\Large {O Impacto na Colaboração em Projetos de Software de Código Aberto durante a Pandemia\\
+%\footnote{Trabalho de conclusão de curso apresentado ao curso de Bacharelado em Ciência da Computação da Universidade Federal Fluminense como requisito parcial para conclusão do curso.}
+\textit{The Impact of COVID-19 Pandemic on Collaboration for OSS Projects}}
+\end{center}
+\vspace{.2cm} 
+
+\begin{flushright}
+Pedro Trinkenreich Henrique\footnote{Graduando do Curso de Ciência da Computação - UFF, pedroth@id.uff.br.} 
+
+Leonardo Gresta Paulino Murta\footnote{Orientador - Instituto de Computação - UFF, leomurta@ic.uff.br.} 
+
+Heleno de Souza Campos Junior\footnote{Coorientador - Universidade Federal Fluminense, helenocampos@id.uff.br.}
+
+Bianca Trinkenreich\footnote{Coorientador - vínculo institucional do coorientador, e-mail do coorientador.}
+\end{flushright}
+
+\vspace{\onelineskip}
+
+\begin{center}
+    \textbf{Resumo}
+\end{center}
+
+\vspace{-.3cm}
+\noindent Durante a pandemia do COVID-19, diversos setores foram impactados. Dentre eles, o setor da informática foi especialmente afetado, devido a sua inerente capacidade de adaptar facilmente ao trabalho de casa. Por isso, esse artigo vai analisar o impacto sobre o comportamento dos \textit{merges} durante esse contexo histórico, comparando o antes e depois para concluir quais comportamentos se mantiveram e quais voltaram ao normal.
+
+\vspace{.4cm}
+
+\noindent
+\textbf{Palavras-chaves}: pandemia; merge; covid-19; código aberto;
+
+\vspace{\onelineskip}
+
+\begin{center}
+    \textbf{Abstract}
+\end{center}
+
+\vspace{-.3cm}
+\begin{hyphenrules}{english}
+\noindent During the COVID-19 pandemic, several sectors were impacted. Among these, the computing sector was specially affected, given its inherent adaptability to becoming home office. Therefore, this article will analyze the impact on merges' behavior during this historical context, comparing before and after to determine which behaviors remained the same and which returned to normal.
+\end{hyphenrules}
+\vspace{.4cm}
+
+\noindent \textbf{Keywords}: pandemic; merge; covid-19; open-source
+
+\vspace{.4cm}
+
+\noindent \textbf{Aprovado em:} dd/mm/aaaa.~~~\textbf{Versão Final em:} dd/mm/aaaa
+
+\section{Introduction}
+
+Collaborative software development involves combining code from various developers, making communication a factor of paramount importance \cite{wolf2009}. Consequently, this process demands significant time and expertise, requiring meticulous coordination when working with multiple contributors. In such contexts, routine complications — such as communication noise, lack of documentation, and dependency on other collaborators — are likely to occur, and development teams generally prepare for them by establishing communication channels and contribution guidelines \cite{constantino2020}. However, while teams are equipped to handle these standard issues, a global pandemic represents a unique anomaly in software development history that introduces an entirely unprecedented scale of challenge.
+
+Considering these points, it becomes essential to examine how a sudden transformation in society's daily patterns - particularly one caused by a global pandemic - can affect collaborative operations. The COVID-19 virus, which emerged in late 2019 and reached a global scale by early 2020 \cite{cucinotta2020}, forced unprecedented changes in work patterns across all sectors. Among these, software development was especially affected, given its inherent compatibility with computer-based tasks and the feasibility of working from diverse locations \cite{bao2022, marek2021}. Alongside routine alterations, health issues resulting from quarantine measures can also impact productivity \cite{russo2021}.
+
+Previous research investigating the effects of the COVID-19 pandemic on software development has often been limited to the early days of the outbreak \cite{lingfei2022}. Extending this time frame, an analytical model evaluating open-source projects up to early 2022 demonstrated that although the initial outbreak negatively impacted team and development activities, developers eventually adapted, showing resilience and activity recovery during later epidemic waves \cite{lingfei2022}. However, there remains a gap in understanding the long-term, post-pandemic reality. It is still unclear whether the adaptations observed during the global health emergency consolidated into a permanent shift in collaborative patterns, or if activities completely returned to their pre-pandemic baselines once the crisis subsided.
+
+To bridge this gap and understand whether these collaborative shifts were transient or permanent, this article employs repository mining to analyze the behavior of merges across three periods: pre-pandemic (March 2018 to February 2019), pandemic (March 2020 to February 2021), and post-pandemic (March 2023 to February 2024), maintaining 2022 as a transition year. The results will be derived from the analysis of 64 open-source software projects - hosted on GitHub, selected based on their activity and popularity - utilizing 5 different metrics, divided into 3 research questions:
+\begin{itemize}[nosep]
+\item \textbf{RQ1:} \textbf{Was the number of contributors affected by the pandemic?}
+
+\textbf{How}: To answer this question, we measure the number of new authors across the analyzed periods.
+\item \textbf{RQ2:} \textbf{Were contribution intent and the contributions themselves affected by the pandemic?}
+
+\textbf{How}: We investigate this by contrasting the contribution intent, represented by the number of opened pull requests per period, with the actual contributions, measured by the number of merged PRs per period.
+\item \textbf{RQ3:} \textbf{Did the pandemic affect the quality and/or demand of the projects?}
+
+\textbf{How}: We assess these aspects by tracking project demand through the total number of issues created per period, and code quality through the number of bugfix issues created per period.
+
+\end{itemize}
+
+The main contributions of this study highlight the varying degrees of resilience in open-source development. By comparing the collected metrics using statistical tests, we found that while the attraction of new contributors remained stable during the pandemic, a significant shift occurred in the post-pandemic phase. Additionally, contribution intent (created pull requests) dropped significantly during the pandemic and remained low, whereas actual contributions (merged pull requests) showed resilience. Finally, project demand and code quality indicators remained initially stable, experiencing notable alterations only during the transition to the post-pandemic phase.
+
+The remainder of this paper is organized as follows. Section \ref{corpusSelection} describes the corpus selection, while Section \ref{researchDesign} details the research design. The results will be presented in Section \ref{results} and discussed in Section \ref{discussion}. Subsequently, Section \ref{relatedWork} introduces related work, with Section \ref{threatsToValidity} presenting the threats to the validity of this study. Finally, Section \ref{conclusion} concludes the paper and outlines directions for future work.
+
+\section{Materials and methods}
+\label{researchDesign}
+
+\section{Corpus Selection}
+\label{corpusSelection}
+Para selecionar um corpus que possa ajudar a entender o comportamento dos \textit{merges} nesse contexto de pandemia, foi necessário utilizar projetos de software de código aberto com características normalizadas para evitar que um projeto tenha mais peso. Tais características consistem em 
+
+\section{Results}
+\label{results}
+\cite{rahman2021}
+
+\section{Discussion}
+\label{discussion}
+
+\section{Related Work}
+\label{relatedWork}
+\cite{lingfei2022}
+
+\section{Threats To Validity}
+\label{threatsToValidity}
+Esse artigo tem como objetivo analisar o impacto dos \textit{merges} no contexto da pandemia. Para isso, foi comparado o comportamento do objeto de estudo durante três períodos diferentes: pré, pós e durante a pandmeia. Todavia, esse estudo não considera o desenvolvimento e popularização dos modelos de linguagem de grande escala na mesma época. Entretanto, é importante ressaltar que os resultados obtidos nas minerações se mantêm válidos para o corpus escolhido e apenas as interpretações de suas causas sofrem ameaça à validade, abrindo caminho para trabalhos futuros. Além disso, os autores considerados são por \textit{login} e, por isso, não será possível descobrir se uma pessoa contribuiu para algum projeto por meio de dois ou mais \textit{logins}.
+
+\section{Conclusion and Future Works}
+\label{conclusion}
+Nesse trabalho, foi visto o comportamento dos \textit{merges} no contexto da pandmeia do COVID-19. Os resultados aqui demonstrados podem não ter uma causa totalmente definida, porém é possível fazer uma análise mais qualitativa para obter uma conclusão mais precisa.
+
+\section{APAGAR FUTURAMENTE}
+
+\subsection{Citações}
+
+As citações apresentadas no artigo seguirão as normas de apresentação de acordo com a NBR 10520:2002 ~\cite{bibliografica6023}. Para chamada das citações será adotado o sistema ``autor-dat'' em todo artigo. As chamadas incluídas na sentença devem ser em letras maiúsculas e minúsculas e, quando estiverem entre parênteses devem ser em letras maiúsculas. Nas citações diretas devem ser especificadas a(s) página(a) da fonte consultada; para citações indiretas este item é opcional. Todas as obras citadas deverão aparecer na lista de referências, e não, em notas de rodapé.
+\cite{prutchi2022}
+
+De acordo com Associação Brasileira de Normas Técnicas (~\citeyear{bibliografica6023}), ``as citações diretas, no texto, com até três linhas, devem estar contidas entre aspas duplas''.
+
+\begin{quotation}
+\noindent
+As citações diretas, no texto, com mais de três linhas, devem ser destacadas com recuo de 4cm da margem esquerda, com letra menor que a do texto e sem aspas ~\cite{bibliografica6023}.
+\end{quotation}
+
+\subsection{Notas de rodapé}
+
+As notas de rodapé devem ser utilizadas apenas para notas explicativas, ou seja, usadas para comentários, esclarecimentos ou explanações que não possam ser incluídos no texto. A numeração das notas é feita em algarismos arábicos, de forma única e consecutiva.
+
+\subsection{Numeração progressiva}
+
+A numeração progressiva das seções no desenvolvimento do artigo deve atender às especificações da ABNT NBR 6024:2012. As seções devem se limitar até a seção quinária e seus títulos devem ser destacados tipograficamente, de forma hierárquica, através de recursos gráficos de maiúscula, negrito, itálico ou sublinhado e outros.
+
+\subsection{Figuras e tabelas}
+
+Todas as figuras e tabelas devem ser numeradas em ordem crescente, na sequencia que são citadas no corpo do artigo. As figuras e tabelas devem ser exibidas preferencialmente logo após o parágrafo onde ela é citada. Todas as figuras e tabelas devem ser citadas no corpo do texto. O posicionamento da legenda é logo abaixo da figura, conforme exemplificado na Figura~\ref{fig:exampleFig1}.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=1\textwidth]{Imagem1.png}
+\caption{Modelo do processo de desenvolvimento de software em cascata. Fonte: \cite{sommerville2011software}.}
+\label{fig:exampleFig1}
+\end{figure}
+
+Nas tabelas, tente evitar o uso de fundos coloridos ou sombreados e evite linhas de enquadramento grossas, dobradas ou desnecessárias. Ao relatar dados empíricos, não use mais dígitos decimais do que o garantido por sua precisão e reprodutibilidade. A legenda da tabela deve ser colocada acima da tabela (consulte a Tabela~\ref{tab:exTable1}).
+
+\begin{table}[!ht]
+\centering
+\caption{Taxa de sucesso de projetos de desenvolvimento de software pelo tamanho do projeto. Fonte: \cite{clancy1995standish}.}
+      \begin{tabular}{| p{3cm} | C{2cm} | C{2cm} | C{2cm} |}
+        \hline
+        & Bem sucedido & Deficitário & Falho \\ \hline
+        Muito grande & 2 & 7 & 17 \\ \hline
+        Grande & 6 & 17 & 24 \\ \hline
+        Médio & 9 & 26 & 31 \\ \hline
+        Pequeno & 21 & 32 & 17 \\ \hline
+        Muito pequeno & 62 & 16 & 11 \\ \hline
+        \textbf{TOTAL} & \textbf{100} & \textbf{100} & \textbf{100} \\ \hline
+    \end{tabular}
+    \label{tab:exTable1}
+\end{table}
+
+\newpage
+\bibliography{references}
+
+\newpage
+\renewcommand{\listfigurename}{APÊNDICE A - Lista de ilustrações}
+\listoffigures
+
+\newpage
+\renewcommand{\listtablename}{APÊNDICE B - Lista de tabelas}
+\listoftables
+
+\begin{appendices}
+\newpage
+\chapter* {APÊNDICE C}
+\noindent
+Os apêndices A e B devem conter a lista de ilustrações e tabelas, respectivamente. Os apêndices seguintes podem ser usados para apresentar textos elaborados pelo próprio autor, a fim de complementar a sua argumentação. Por exemplo, no caso de desenvolvimento de sistemas, podem constar nos apêndices os artefatos gerados da análise de sistemas, como protótipos de telas, casos de uso, diagramas UML, ou a lista de requisitos de negócio e de usuário.
+
+\newpage
+\chapter*{ANEXO A}
+\noindent
+Seção opcional. Anexos são os documentos de autoria externa, ou não elaborados pelo autor, que servem de fundamentação, comprovação ou ilustração.
+\end{appendices}
+
+\newpage
+\chapter*{Agradecimentos}
+\noindent
+Seção opcional. Oportunidade para o(s) autor(es) registrar(em) os agradecimentos, em especial, quando o artigo recebeu ajuda financeira de alguma instituição de fomento, ou represente o resultado de um trabalho colaborativo ou multidisciplinar, envolvendo áreas externas ao Instituto de Computação.
+
+\end{document}
