@@ -1,5 +1,6 @@
 import os
 import pandas as pd
+import numpy as np
 import json
 
 from utils import (
@@ -8,8 +9,19 @@ from utils import (
     ALL_PRS_CREATEDAT_PER_PERIOD_FILE,
     ALL_PRS_MERGEDAT_PER_PERIOD_FILE,
     ALL_ISSUES_CREATEDAT_PER_PERIOD_FILE,
-    ALL_ISSUES_BUG_PER_PERIOD_FILE
+    ALL_ISSUES_BUG_PER_PERIOD_FILE,
+    ALL_ISSUES_BUG_PER_CREATEDAT_PER_PERIOD_FILE,
+    ALL_PRS_MERGEDAT_PER_CREATEDAT_PER_PERIOD_FILE
 )
+
+def create_ratio_spreadsheet(df_numerator, df_denominator, output_file):
+    df_num = df_numerator.set_index("Repository")
+    df_den = df_denominator.set_index("Repository")
+    
+    df_ratio = df_num.div(df_den)
+    df_ratio = df_ratio.replace([np.inf, -np.inf], 0).fillna(0)
+    
+    df_ratio.reset_index().to_excel(output_file, index=False)
 
 all_new_authors = []
 all_issues_createdAt = []
@@ -74,8 +86,17 @@ with os.scandir(REPOS_DIR) as items:
             
             all_new_authors.append(repo_record)
 
-    pd.DataFrame(all_new_authors).to_excel(ALL_NEW_AUTHORS_PER_PERIOD_FILE, index=False)
-    pd.DataFrame(all_issues_createdAt).to_excel(ALL_ISSUES_CREATEDAT_PER_PERIOD_FILE, index=False)
-    pd.DataFrame(all_issues_bug).to_excel(ALL_ISSUES_BUG_PER_PERIOD_FILE, index=False)
-    pd.DataFrame(all_prs_createdAt).to_excel(ALL_PRS_CREATEDAT_PER_PERIOD_FILE, index=False)
-    pd.DataFrame(all_prs_mergedAt).to_excel(ALL_PRS_MERGEDAT_PER_PERIOD_FILE, index=False)
+df_new_authors = pd.DataFrame(all_new_authors)
+df_issues_createdAt = pd.DataFrame(all_issues_createdAt)
+df_issues_bug = pd.DataFrame(all_issues_bug)
+df_prs_createdAt = pd.DataFrame(all_prs_createdAt)
+df_prs_mergedAt = pd.DataFrame(all_prs_mergedAt)
+
+df_new_authors.to_excel(ALL_NEW_AUTHORS_PER_PERIOD_FILE, index=False)
+df_issues_createdAt.to_excel(ALL_ISSUES_CREATEDAT_PER_PERIOD_FILE, index=False)
+df_issues_bug.to_excel(ALL_ISSUES_BUG_PER_PERIOD_FILE, index=False)
+df_prs_createdAt.to_excel(ALL_PRS_CREATEDAT_PER_PERIOD_FILE, index=False)
+df_prs_mergedAt.to_excel(ALL_PRS_MERGEDAT_PER_PERIOD_FILE, index=False)
+
+create_ratio_spreadsheet(df_prs_mergedAt, df_prs_createdAt, ALL_PRS_MERGEDAT_PER_CREATEDAT_PER_PERIOD_FILE)
+create_ratio_spreadsheet(df_issues_bug, df_issues_createdAt, ALL_ISSUES_BUG_PER_CREATEDAT_PER_PERIOD_FILE)

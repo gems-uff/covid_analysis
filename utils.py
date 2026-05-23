@@ -32,6 +32,8 @@ ALL_ISSUES_CREATEDAT_PER_PERIOD_FILE = ANALYSIS_DIR + os.sep + 'all_issues_creat
 ALL_ISSUES_CREATEDAT_PER_MONTH_FILE = ANALYSIS_DIR + os.sep + 'all_issues_createdAt_per_month.xlsx'
 ALL_ISSUES_BUG_PER_PERIOD_FILE = ANALYSIS_DIR + os.sep + 'all_issues_bug_per_period.xlsx'
 ALL_ISSUES_BUG_PER_MONTH_FILE = ANALYSIS_DIR + os.sep + 'all_issues_bug_per_month.xlsx'
+ALL_ISSUES_BUG_PER_CREATEDAT_PER_PERIOD_FILE = ANALYSIS_DIR + os.sep + 'all_issues_bug_per_createdAt_per_period.xlsx'
+ALL_PRS_MERGEDAT_PER_CREATEDAT_PER_PERIOD_FILE = ANALYSIS_DIR + os.sep + 'all_prs_mergedAt_per_createdAt_per_period.xlsx'
 
 BOXPLOT_PRS_CREATEDAT_PER_MONTH_FILE = PLOTS_DIR + os.sep + 'boxplot_prs_createdAt_per_month.png'
 BOXPLOT_PRS_MERGEDAT_PER_MONTH_FILE = PLOTS_DIR + os.sep + 'boxplot_prs_mergedAt_per_month.png'
@@ -43,6 +45,9 @@ BOXPLOT_PRS_MERGEDAT_PER_PERIOD_FILE = PLOTS_DIR + os.sep + 'boxplot_prs_mergedA
 BOXPLOT_ISSUES_CREATEDAT_PER_PERIOD_FILE = PLOTS_DIR + os.sep + 'boxplot_issues_createdAt_per_period.png'
 BOXPLOT_ISSUES_BUG_PER_PERIOD_FILE = PLOTS_DIR + os.sep + 'boxplot_issues_bug_per_period.png'
 BOXPLOT_NEW_AUTHORS_PER_PERIOD_FILE = PLOTS_DIR + os.sep + 'boxplot_new_authors_per_period.png'
+BOXPLOT_ISSUES_BUG_PER_CREATEDAT_PER_PERIOD_FILE = PLOTS_DIR + os.sep + 'boxplot_issues_bug_per_createdAt_per_period.png'
+BOXPLOT_PRS_MERGEDAT_PER_CREATEDAT_PER_PERIOD_FILE = PLOTS_DIR + os.sep + 'boxplot_prs_mergedAt_per_createdAt_per_period.png'
+
 LINEPLOT_PRS_CREATEDAT_PER_MONTH_FILE = PLOTS_DIR + os.sep + 'lineplot_prs_createdAt_per_month.png'
 LINEPLOT_PRS_MERGEDAT_PER_MONTH_FILE = PLOTS_DIR + os.sep + 'lineplot_prs_mergedAt_per_month.png'
 LINEPLOT_ISSUES_CREATEDAT_PER_MONTH_FILE = PLOTS_DIR + os.sep + 'lineplot_issues_createdAt_per_month.png'
