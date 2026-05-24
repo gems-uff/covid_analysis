@@ -41,8 +41,11 @@ def generate_period_boxplots(outliers=False):
             showfliers=outliers
         )
         
-        plt.xlabel('Period')
-        plt.ylabel('Quantity')
+        plt.xlabel('Período')
+        if input_file in [ALL_ISSUES_BUG_PER_CREATEDAT_PER_PERIOD_FILE, ALL_PRS_MERGEDAT_PER_CREATEDAT_PER_PERIOD_FILE]:
+            plt.ylabel('Proporção')
+        else:
+            plt.ylabel('Quantidade')
         plt.ylim(bottom=0)
         plt.tight_layout()
         
@@ -106,8 +109,8 @@ def generate_period_boxplots_with_values():
                 ax.text(tick + offset, q1, f'{q1:.3f}', va='center', ha='left', fontsize=9, bbox=bbox_props)
                 ax.text(tick + offset, lower_whisker, f'{lower_whisker:.3f}', va='center', ha='left', fontsize=9, bbox=bbox_props)
 
-        plt.xlabel('Period')
-        plt.ylabel('Quantity')
+        plt.xlabel('Período')
+        plt.ylabel('Quantidade')
         plt.ylim(bottom=0)
         plt.tight_layout()
         
