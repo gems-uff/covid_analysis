@@ -85,7 +85,7 @@ def generate_period_boxplots_with_values():
             value_name='Count'
         )
 
-        plt.figure(figsize=(14, 8))
+        plt.figure(figsize=(9, 6))
         ax = sns.boxplot(
             data=melted_df, 
             x='Period', 
@@ -112,11 +112,14 @@ def generate_period_boxplots_with_values():
                 offset = 0.35
                 bbox_props = dict(boxstyle="round,pad=0.2", fc="white", ec="gray", alpha=0.9)
                 
-                ax.text(tick + offset, upper_whisker, format_value(upper_whisker), va='center', ha='left', fontsize=9, bbox=bbox_props)
-                ax.text(tick + offset, q3, format_value(q3), va='center', ha='left', fontsize=9, bbox=bbox_props)
-                ax.text(tick + offset, median, format_value(median), va='center', ha='left', fontsize=9, bbox=bbox_props)
-                ax.text(tick + offset, q1, format_value(q1), va='center', ha='left', fontsize=9, bbox=bbox_props)
-                ax.text(tick + offset, lower_whisker, format_value(lower_whisker), va='center', ha='left', fontsize=9, bbox=bbox_props)
+                ax.text(tick + offset, upper_whisker, format_value(upper_whisker), va='center', ha='left', fontsize=14, bbox=bbox_props)
+                ax.text(tick + offset, q3, format_value(q3), va='center', ha='left', fontsize=14, bbox=bbox_props)
+                ax.text(tick + offset, median, format_value(median), va='center', ha='left', fontsize=14, bbox=bbox_props)
+                ax.text(tick + offset, q1, format_value(q1), va='center', ha='left', fontsize=14, bbox=bbox_props)
+                ax.text(tick + offset, lower_whisker, format_value(lower_whisker), va='center', ha='left', fontsize=14, bbox=bbox_props)
+
+        # Abre espaco a direita para os rotulos do ultimo periodo.
+        ax.set_xlim(-0.5, len(labels) - 0.5 + 0.45)
 
         plt.xlabel('Período')
         if input_file in [ALL_ISSUES_BUG_PER_CREATEDAT_PER_PERIOD_FILE, ALL_PRS_MERGEDAT_PER_CREATEDAT_PER_PERIOD_FILE]:
