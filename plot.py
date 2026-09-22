@@ -9,6 +9,15 @@ from utils import (
 )
 
 
+def format_value(value):
+    """Formata um valor no padrao brasileiro, sem casas decimais inuteis.
+
+    82.0 -> '82'        31.25 -> '31,25'        0.466 -> '0,466'
+    """
+    text = f'{value:.3f}'.rstrip('0').rstrip('.')
+    return text.replace('.', ',')
+
+
 def generate_period_boxplots(outliers=False):
     files_mapping = {
         ALL_NEW_AUTHORS_PER_PERIOD_FILE: BOXPLOT_NEW_AUTHORS_PER_PERIOD_FILE if not outliers else BOXPLOT_NEW_AUTHORS_PER_PERIOD_FILE.replace('.png', '_with_outliers.png'),
@@ -103,14 +112,17 @@ def generate_period_boxplots_with_values():
                 offset = 0.35
                 bbox_props = dict(boxstyle="round,pad=0.2", fc="white", ec="gray", alpha=0.9)
                 
-                ax.text(tick + offset, upper_whisker, f'{upper_whisker:.3f}', va='center', ha='left', fontsize=9, bbox=bbox_props)
-                ax.text(tick + offset, q3, f'{q3:.3f}', va='center', ha='left', fontsize=9, bbox=bbox_props)
-                ax.text(tick + offset, median, f'{median:.3f}', va='center', ha='left', fontsize=9, bbox=bbox_props)
-                ax.text(tick + offset, q1, f'{q1:.3f}', va='center', ha='left', fontsize=9, bbox=bbox_props)
-                ax.text(tick + offset, lower_whisker, f'{lower_whisker:.3f}', va='center', ha='left', fontsize=9, bbox=bbox_props)
+                ax.text(tick + offset, upper_whisker, format_value(upper_whisker), va='center', ha='left', fontsize=9, bbox=bbox_props)
+                ax.text(tick + offset, q3, format_value(q3), va='center', ha='left', fontsize=9, bbox=bbox_props)
+                ax.text(tick + offset, median, format_value(median), va='center', ha='left', fontsize=9, bbox=bbox_props)
+                ax.text(tick + offset, q1, format_value(q1), va='center', ha='left', fontsize=9, bbox=bbox_props)
+                ax.text(tick + offset, lower_whisker, format_value(lower_whisker), va='center', ha='left', fontsize=9, bbox=bbox_props)
 
         plt.xlabel('Período')
-        plt.ylabel('Quantidade')
+        if input_file in [ALL_ISSUES_BUG_PER_CREATEDAT_PER_PERIOD_FILE, ALL_PRS_MERGEDAT_PER_CREATEDAT_PER_PERIOD_FILE]:
+            plt.ylabel('Proporção')
+        else:
+            plt.ylabel('Quantidade')
         plt.ylim(bottom=0)
         plt.tight_layout()
         
