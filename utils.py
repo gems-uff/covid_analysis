@@ -34,6 +34,7 @@ ALL_ISSUES_BUG_PER_PERIOD_FILE = ANALYSIS_DIR + os.sep + 'all_issues_bug_per_per
 ALL_ISSUES_BUG_PER_MONTH_FILE = ANALYSIS_DIR + os.sep + 'all_issues_bug_per_month.xlsx'
 ALL_ISSUES_BUG_PER_CREATEDAT_PER_PERIOD_FILE = ANALYSIS_DIR + os.sep + 'all_issues_bug_per_createdAt_per_period.xlsx'
 ALL_PRS_MERGEDAT_PER_CREATEDAT_PER_PERIOD_FILE = ANALYSIS_DIR + os.sep + 'all_prs_mergedAt_per_createdAt_per_period.xlsx'
+BOTS_PER_PERIOD_FILE = ANALYSIS_DIR + os.sep + 'bots_per_period.xlsx'
 
 BOXPLOT_PRS_CREATEDAT_PER_MONTH_FILE = PLOTS_DIR + os.sep + 'boxplot_prs_createdAt_per_month.png'
 BOXPLOT_PRS_MERGEDAT_PER_MONTH_FILE = PLOTS_DIR + os.sep + 'boxplot_prs_mergedAt_per_month.png'

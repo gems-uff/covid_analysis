@@ -1,22 +1,3 @@
-"""
-Quantifica a participacao de contas automatizadas (bots) em cada artefato
-minerado, separadamente, por recorte temporal.
-
-Le exatamente os mesmos arquivos consumidos pelos notebooks de analise, de
-modo que os totais aqui reportados coincidem com os do estudo:
-
-    commits             -> resources/repos/<repo>/<repo>_commits.xlsx  (author_email)
-    pull requests abertos  -> prs_createdAt_grouped_by_month.xlsx      (author_login)
-    pull requests mesclados-> prs_mergedAt_grouped_by_month.xlsx       (author_login)
-    issues criadas         -> issues_createdAt_grouped_by_month.xlsx   (author_login)
-    issues de bug criadas  -> issues_bug_grouped_by_month.xlsx         (author_login)
-
-Cada artefato e reportado de forma independente; nenhum total e somado a
-outro. A saida vai para o terminal e para resources/analysis/bots_per_period.xlsx
-
-Uso:
-    python count_bots_per_period.py
-"""
 import glob
 import os
 
@@ -29,27 +10,17 @@ from utils import (
     PRS_MERGEDAT_GROUPED_BY_MONTH_FILE,
     ISSUES_CREATEDAT_GROUPED_BY_MONTH_FILE,
     ISSUES_BUG_GROUPED_BY_MONTH_FILE,
+    BOTS_PER_PERIOD_FILE
 )
 
-BOTS_PER_PERIOD_FILE = ANALYSIS_DIR + os.sep + 'bots_per_period.xlsx'
-
-# Recortes temporais do estudo. O intervalo e fechado a esquerda e aberto a
-# direita, igual ao usado na montagem das planilhas por periodo.
 PERIODS = [
     ('03/2018-02/2020', '2018-03-01', '2020-03-01'),
     ('03/2020-02/2022', '2020-03-01', '2022-03-01'),
     ('03/2023-02/2025', '2023-03-01', '2025-03-01'),
 ]
 
-# ---------------------------------------------------------------------------
-# Criterio 1: contas cujo identificador termina em um sufixo de automacao.
-# ---------------------------------------------------------------------------
 BOT_SUFFIXES = ('[bot]', '-bot', '_bot', '-robot', '_robot')
 
-# ---------------------------------------------------------------------------
-# Criterio 2: contas de automacao amplamente difundidas cujos identificadores
-# nao seguem o padrao acima. Lista curada manualmente.
-# ---------------------------------------------------------------------------
 KNOWN_BOTS = {
     'allcontributors',
     'bors',
