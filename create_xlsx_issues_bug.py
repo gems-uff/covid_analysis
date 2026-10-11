@@ -25,7 +25,7 @@ def main():
         print(f"Error: The file '{ISSUES_CREATEDAT_GROUPED_BY_MONTH_FILE}' was not found.")
         return
 
-    body_col = 'body' if 'body' in df.columns else 'description' if 'description' in df.columns else None
+    body_col = 'bodyText' if 'bodyText' in df.columns else None
     if body_col:
         df[body_col] = df[body_col].fillna('')
 
@@ -35,8 +35,8 @@ def main():
     print("Applying bug extraction filters...")
     
     cond_labels = pd.Series(False, index=df.index)
-    if 'labels' in df.columns:
-        cond_labels = df['labels'].str.contains(labels_pattern, case=False, regex=True, na=False)
+    if 'labels_list' in df.columns:
+        cond_labels = df['labels_list'].str.contains(labels_pattern, case=False, regex=True, na=False)
 
     cond_text = pd.Series(False, index=df.index)
     if 'title' in df.columns:
