@@ -1,4 +1,8 @@
-from utils import PROJECTS_FILE, FILTERED_BY_COMMITS_PRS_ISSUES_FILE, REPOS_DIR
+import os
+import sys
+sys.path.append(os.path.dirname(os.path.dirname(os.path.dirname(os.path.realpath(__file__)))))  # raiz do repositorio, para importar src
+
+from src.utils import PROJECTS_FILE, FILTERED_BY_COMMITS_PRS_ISSUES_FILE, REPOS_DIR
 import pandas as pd
 import os
 

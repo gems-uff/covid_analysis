@@ -6,7 +6,11 @@ from pprint import pprint
 import pandas as pd
 import requests
 
-from utils import PROJECTS_FILE, GITHUB_TOKEN, GITHUB_GRAPHQL_URL, save
+import os
+import sys
+sys.path.append(os.path.dirname(os.path.dirname(os.path.dirname(os.path.realpath(__file__)))))  # raiz do repositorio, para importar src
+
+from src.utils import PROJECTS_FILE, GITHUB_TOKEN, GITHUB_GRAPHQL_URL, save
 
 # Minimum number of stars
 MIN_STARS = 5000
@@ -54,7 +58,7 @@ def main():
     }
 
     request = {
-        'query': open('query.graphql', 'r').read(),
+        'query': open(os.path.join(os.path.dirname(os.path.realpath(__file__)), 'query.graphql'), 'r').read(),
         'variables': variables
     }
 

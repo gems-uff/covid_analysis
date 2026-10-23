@@ -2,7 +2,11 @@ import os
 import json
 import pandas as pd
 
-from utils import SAMPLE_SIZE, REPOS_DIR, SUCCESSFUL_COMMITS_FILE
+import os
+import sys
+sys.path.append(os.path.dirname(os.path.dirname(os.path.dirname(os.path.realpath(__file__)))))  # raiz do repositorio, para importar src
+
+from src.utils import SAMPLE_SIZE, REPOS_DIR, SUCCESSFUL_COMMITS_FILE
 
 
 def get_custom_period(date):

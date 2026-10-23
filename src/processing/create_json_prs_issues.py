@@ -2,7 +2,11 @@ import os
 import json
 import pandas as pd
 
-from utils import (
+import os
+import sys
+sys.path.append(os.path.dirname(os.path.dirname(os.path.dirname(os.path.realpath(__file__)))))  # raiz do repositorio, para importar src
+
+from src.utils import (
     REPOS_DIR, 
     ISSUES_BUG_GROUPED_BY_MONTH_FILE,
     ISSUES_CREATEDAT_GROUPED_BY_MONTH_FILE,

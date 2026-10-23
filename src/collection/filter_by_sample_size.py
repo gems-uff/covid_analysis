@@ -1,4 +1,8 @@
-from utils import FILTERED_BY_SAMPLE_SIZE_FILE, FILTERED_BY_COMMITS_PRS_ISSUES_FILE, SAMPLE_SIZE, REPOS_DIR
+import os
+import sys
+sys.path.append(os.path.dirname(os.path.dirname(os.path.dirname(os.path.realpath(__file__)))))  # raiz do repositorio, para importar src
+
+from src.utils import FILTERED_BY_SAMPLE_SIZE_FILE, FILTERED_BY_COMMITS_PRS_ISSUES_FILE, SAMPLE_SIZE, REPOS_DIR
 import pandas as pd
 import os
 

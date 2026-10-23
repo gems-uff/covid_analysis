@@ -1,6 +1,10 @@
 import pandas as pd
 
-from utils import FILTERED_BY_COMMITS_PRS_ISSUES_FILE, FILTERED_BY_SAMPLE_SIZE_FILE
+import os
+import sys
+sys.path.append(os.path.dirname(os.path.dirname(os.path.dirname(os.path.realpath(__file__)))))  # raiz do repositorio, para importar src
+
+from src.utils import FILTERED_BY_COMMITS_PRS_ISSUES_FILE, FILTERED_BY_SAMPLE_SIZE_FILE
 
 repo = input('Which repository you want to eliminate? (format: owner_name)\nA: ')
 

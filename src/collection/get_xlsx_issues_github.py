@@ -6,7 +6,11 @@ import re
 from pprint import pprint
 
 # Importando o arquivo correto de Issues do utils.py
-from utils import (
+import os
+import sys
+sys.path.append(os.path.dirname(os.path.dirname(os.path.dirname(os.path.realpath(__file__)))))  # raiz do repositorio, para importar src
+
+from src.utils import (
     FILTERED_BY_SAMPLE_SIZE_FILE, 
     GITHUB_TOKEN, 
     GITHUB_GRAPHQL_URL, 

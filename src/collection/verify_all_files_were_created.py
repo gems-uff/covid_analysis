@@ -1,5 +1,9 @@
 import os
-from utils import REPOS_DIR, SAMPLE_SIZE
+import os
+import sys
+sys.path.append(os.path.dirname(os.path.dirname(os.path.dirname(os.path.realpath(__file__)))))  # raiz do repositorio, para importar src
+
+from src.utils import REPOS_DIR, SAMPLE_SIZE
 
 def verify_if_all_files_exist():
     with os.scandir(REPOS_DIR) as itens:

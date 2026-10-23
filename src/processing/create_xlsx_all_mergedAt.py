@@ -1,4 +1,8 @@
-from utils import REPOS_DIR, SAMPLE_SIZE, PRS_MERGEDAT_GROUPED_BY_MONTH_FILE
+import os
+import sys
+sys.path.append(os.path.dirname(os.path.dirname(os.path.dirname(os.path.realpath(__file__)))))  # raiz do repositorio, para importar src
+
+from src.utils import REPOS_DIR, SAMPLE_SIZE, PRS_MERGEDAT_GROUPED_BY_MONTH_FILE
 import os
 import pandas as pd
 from collections import defaultdict

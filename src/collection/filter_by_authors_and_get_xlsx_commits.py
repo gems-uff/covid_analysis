@@ -5,7 +5,11 @@ import pandas as pd
 import re
 import time
 
-from utils import FILTERED_BY_AUTHORS_FILE, FILTERED_BY_SAMPLE_SIZE_FILE, GITHUB_URL, REPOS_DIR, SUCCESSFUL_CLONES_FILE, save, load
+import os
+import sys
+sys.path.append(os.path.dirname(os.path.dirname(os.path.dirname(os.path.realpath(__file__)))))  # raiz do repositorio, para importar src
+
+from src.utils import FILTERED_BY_AUTHORS_FILE, FILTERED_BY_SAMPLE_SIZE_FILE, GITHUB_URL, REPOS_DIR, SUCCESSFUL_CLONES_FILE, save, load
 
 
 def count_unique_authors(repo_path):
