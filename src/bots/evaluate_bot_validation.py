@@ -2,16 +2,18 @@
 Compara a rotulacao manual de BOT_VALIDATION_LABELS_FILE com a decisao de
 count_bots_per_period.py gravada em BOT_VALIDATION_SAMPLE_FILE.
 
-Para cada artefato e cada periodo, calcula acuracia, precisao e recall da
-classificacao, alem dos valores esperados de uma adivinhacao aleatoria
-(cara ou coroa para cada artefato): recall e acuracia de 50% e precisao igual
-a proporcao de bots na amostra. Reporta tambem os valores das 15 amostras em
-conjunto. O resultado e impresso e salvo em BOT_VALIDATION_RESULTS_FILE.
+Para cada tipo de artefato (Commit, PR e Issue), calcula acuracia, precisao e
+recall da classificacao, alem dos valores esperados de uma adivinhacao
+aleatoria (cara ou coroa para cada artefato): recall e acuracia de 50% e
+precisao igual a proporcao de bots na amostra. Reporta tambem os valores das
+tres amostras em conjunto. O resultado e impresso e salvo em
+BOT_VALIDATION_RESULTS_FILE.
 """
-import pandas as pd
-
 import os
 import sys
+
+import pandas as pd
+
 sys.path.append(os.path.dirname(os.path.dirname(os.path.dirname(os.path.realpath(__file__)))))  # raiz do repositorio, para importar src
 
 from src.utils import (
@@ -64,9 +66,9 @@ def main():
     df_sample['metodo'] = df_sample['metodo'].astype(bool)
 
     rows = []
-    for (artifact, period), group in df_sample.groupby(['Artefato', 'Periodo'], sort=False):
-        rows.append({'Artefato': artifact, 'Periodo': period, **metrics(group)})
-    rows.append({'Artefato': 'Todas as amostras', 'Periodo': '-', **metrics(df_sample)})
+    for kind, group in df_sample.groupby('Tipo', sort=False):
+        rows.append({'Tipo': kind, **metrics(group)})
+    rows.append({'Tipo': 'Todas as amostras', **metrics(df_sample)})
     results = pd.DataFrame(rows)
 
     print()

@@ -2,27 +2,31 @@
 Sorteia as amostras usadas para validar manualmente a classificacao de contas
 automatizadas de count_bots_per_period.py.
 
-Para cada artefato (commits, pull requests abertos, pull requests integrados,
-issues criadas e issues de bug criadas) e para cada periodo, le exatamente os
-mesmos arquivos e o mesmo recorte temporal de count_bots_per_period.py, calcula
-o tamanho da amostra pela formula de Cochran para populacoes finitas e sorteia
-os artefatos com uma semente fixa.
+Para cada tipo de artefato, considerando os tres periodos em conjunto, le
+exatamente os mesmos arquivos e o mesmo recorte temporal de
+count_bots_per_period.py, calcula o tamanho da amostra pela formula de Cochran
+para populacoes finitas e sorteia os artefatos com uma semente fixa. Os tipos
+seguem a forma como o autor e identificado:
+    Commit -> commits (autor identificado pelo e-mail);
+    PR     -> pull requests abertos ou integrados nos periodos, sem repeticao
+              (autor identificado pelo login);
+    Issue  -> issues criadas nos periodos, incluindo as de bug, sem repeticao
+              (autor identificado pelo login).
 
 Gera dois arquivos:
     BOT_VALIDATION_SAMPLE_FILE -> todos os artefatos sorteados, com a decisao
                                   do metodo (nao deve ser aberto antes da rotulacao);
     BOT_VALIDATION_LABELS_FILE -> uma linha por autor dentro de cada tipo de
-                                  artefato (PR, Issue ou Commit), com os links dos
-                                  artefatos sorteados e a coluna 'rotulo' em branco.
+                                  artefato, com os links dos artefatos sorteados e
+                                  a coluna 'rotulo' vazia, para a rotulacao manual.
 """
 import glob
 import math
 import os
+import sys
 
 import pandas as pd
 
-import os
-import sys
 sys.path.append(os.path.dirname(os.path.dirname(os.path.dirname(os.path.realpath(__file__)))))  # raiz do repositorio, para importar src
 
 from src.utils import (
@@ -52,6 +56,14 @@ def cochran_sample_size(population):
     return min(population, math.ceil(n))
 
 
+def in_periods(dates):
+    """Indica quais datas estao contidas em algum dos periodos analisados."""
+    within = pd.Series(False, index=dates.index)
+    for _, start, end in PERIODS:
+        within |= (dates >= start) & (dates < end)
+    return within
+
+
 def load_repositories():
     """Relaciona o nome da pasta de cada repositorio (owner_name) com owner e name."""
     df_repos = pd.read_excel(FILTERED_BY_SAMPLE_SIZE_FILE)
@@ -59,9 +71,10 @@ def load_repositories():
 
 
 def load_grouped_file(path, date_column, kind, repositories):
-    """Le um arquivo agrupado de pull requests ou issues, com o link de cada artefato."""
+    """Le um arquivo agrupado de pull requests ou issues, mantendo os artefatos dos periodos."""
     df = pd.read_excel(path, usecols=['number', 'author_login', 'Origin', date_column])
     df['date'] = pd.to_datetime(df[date_column], errors='coerce', utc=True).dt.tz_localize(None)
+    df = df[in_periods(df['date'])].copy()
     path_part = 'pull' if kind == 'PR' else 'issues'
     df['link'] = [
         f"https://github.com/{repositories[origin][0]}/{repositories[origin][1]}/{path_part}/{int(number)}"
@@ -69,11 +82,11 @@ def load_grouped_file(path, date_column, kind, repositories):
     ]
     df['author'] = df['author_login'].fillna('(sem autor)').astype(str)
     df['metodo'] = df['author_login'].map(is_bot_login)
-    return df[['Origin', 'author', 'link', 'date', 'metodo']]
+    return df[['Origin', 'author', 'link', 'metodo']]
 
 
 def load_commits(repositories):
-    """Le os commits de todos os repositorios, com o link de cada commit."""
+    """Le os commits de todos os repositorios, mantendo os dos periodos."""
     frames = []
     files = sorted(glob.glob(os.path.join(REPOS_DIR, '*', '*_commits.xlsx')))
     for index, path in enumerate(files, start=1):
@@ -81,12 +94,13 @@ def load_commits(repositories):
         origin = os.path.basename(os.path.dirname(path))
         df = pd.read_excel(path, usecols=['hash', 'author_date', 'author_email'])
         df['date'] = pd.to_datetime(df['author_date'], errors='coerce', utc=True).dt.tz_localize(None)
+        df = df[in_periods(df['date'])].copy()
         owner, name = repositories.get(origin, ('', ''))
         df['link'] = [f"https://github.com/{owner}/{name}/commit/{commit_hash}" for commit_hash in df['hash']]
         df['author'] = df['author_email'].fillna('(sem autor)').astype(str)
         df['metodo'] = df['author_email'].map(is_bot_email)
         df['Origin'] = origin
-        frames.append(df[['Origin', 'author', 'link', 'date', 'metodo']])
+        frames.append(df[['Origin', 'author', 'link', 'metodo']])
     return pd.concat(frames, ignore_index=True)
 
 
@@ -101,28 +115,24 @@ def main():
     repositories = load_repositories()
 
     print('Lendo commits...')
-    artifacts = [('Commits', 'Commit', load_commits(repositories))]
-    for label, kind, path, date_column in (
-        ('Pull Requests abertos', 'PR', PRS_CREATEDAT_GROUPED_BY_MONTH_FILE, 'createdAt'),
-        ('Pull Requests integrados', 'PR', PRS_MERGEDAT_GROUPED_BY_MONTH_FILE, 'mergedAt'),
-        ('Issues criadas', 'Issue', ISSUES_CREATEDAT_GROUPED_BY_MONTH_FILE, 'createdAt'),
-        ('Issues de bug criadas', 'Issue', ISSUES_BUG_GROUPED_BY_MONTH_FILE, 'createdAt'),
+    populations = [('Commit', load_commits(repositories))]
+    for kind, sources in (
+        ('PR', ((PRS_CREATEDAT_GROUPED_BY_MONTH_FILE, 'createdAt'), (PRS_MERGEDAT_GROUPED_BY_MONTH_FILE, 'mergedAt'))),
+        ('Issue', ((ISSUES_CREATEDAT_GROUPED_BY_MONTH_FILE, 'createdAt'), (ISSUES_BUG_GROUPED_BY_MONTH_FILE, 'createdAt'))),
     ):
-        print(f'Lendo {label.lower()}...')
-        artifacts.append((label, kind, load_grouped_file(path, date_column, kind, repositories)))
+        print(f'Lendo {kind}s...')
+        frames = [load_grouped_file(path, date_column, kind, repositories) for path, date_column in sources]
+        # Um mesmo artefato pode aparecer nos dois arquivos e entra uma unica vez na populacao
+        populations.append((kind, pd.concat(frames, ignore_index=True).drop_duplicates(subset='link')))
 
     samples = []
     sizes = []
-    for label, kind, df in artifacts:
-        for period, start, end in PERIODS:
-            population = df[(df['date'] >= start) & (df['date'] < end)]
-            n = cochran_sample_size(len(population))
-            sample = population.sample(n=n, random_state=RANDOM_STATE).copy()
-            sample['Artefato'] = label
-            sample['Tipo'] = kind
-            sample['Periodo'] = period
-            samples.append(sample)
-            sizes.append({'Artefato': label, 'Periodo': period, 'Populacao (N)': len(population), 'Amostra (n)': n})
+    for kind, population in populations:
+        n = cochran_sample_size(len(population))
+        sample = population.sample(n=n, random_state=RANDOM_STATE).copy()
+        sample['Tipo'] = kind
+        samples.append(sample)
+        sizes.append({'Tipo': kind, 'Populacao (N)': len(population), 'Amostra (n)': n})
 
     df_sample = pd.concat(samples, ignore_index=True)
     df_sizes = pd.DataFrame(sizes)
@@ -139,10 +149,10 @@ def main():
         for kind, author in zip(df_labels['Tipo'], df_labels['Autor'])
     ]
     df_labels['rotulo'] = ''
-    df_labels = df_labels[['Tipo', 'Autor', 'Perfil', 'Links', 'rotulo']]
+    df_labels =df_labels[['Tipo', 'Autor', 'Perfil', 'Links', 'rotulo']]
 
     with pd.ExcelWriter(BOT_VALIDATION_SAMPLE_FILE) as writer:
-        df_sample[['Artefato', 'Tipo', 'Periodo', 'Origin', 'author', 'link', 'metodo']].to_excel(writer, sheet_name='amostra', index=False)
+        df_sample[['Tipo', 'Origin', 'author', 'link', 'metodo']].to_excel(writer, sheet_name='amostra', index=False)
         df_sizes.to_excel(writer, sheet_name='tamanhos', index=False)
     df_labels.to_excel(BOT_VALIDATION_LABELS_FILE, index=False)
 
