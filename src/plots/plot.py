@@ -56,7 +56,7 @@ def generate_period_boxplots(outliers=False):
         
         plt.xlabel('Período')
         if input_file in [ALL_ISSUES_BUG_PER_CREATEDAT_PER_PERIOD_FILE, ALL_PRS_MERGEDAT_PER_CREATEDAT_PER_PERIOD_FILE]:
-            plt.ylabel('Proporção')
+            plt.ylabel('Razão')
         else:
             plt.ylabel('Quantidade')
         plt.ylim(bottom=0)
@@ -127,7 +127,7 @@ def generate_period_boxplots_with_values():
 
         plt.xlabel('Período')
         if input_file in [ALL_ISSUES_BUG_PER_CREATEDAT_PER_PERIOD_FILE, ALL_PRS_MERGEDAT_PER_CREATEDAT_PER_PERIOD_FILE]:
-            plt.ylabel('Proporção')
+            plt.ylabel('Razão')
         else:
             plt.ylabel('Quantidade')
         plt.ylim(bottom=0)

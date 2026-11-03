@@ -105,7 +105,7 @@ def generate_monthly_boxplots(outliers=False):
 
         plt.xlabel('Mês')
         if column in ratio_columns:
-            plt.ylabel('Proporção')
+            plt.ylabel('Razão')
         else:
             plt.ylabel('Quantidade')
         plt.xticks(rotation=90)
