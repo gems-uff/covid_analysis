@@ -13,6 +13,7 @@ from src.utils import (
     BOXPLOT_PRS_CREATEDAT_PER_MONTH_FILE, BOXPLOT_PRS_MERGEDAT_PER_MONTH_FILE, BOXPLOT_ISSUES_CREATEDAT_PER_MONTH_FILE,
     BOXPLOT_ISSUES_BUG_PER_MONTH_FILE, BOXPLOT_NEW_AUTHORS_PER_MONTH_FILE
 )
+from src.plots.plot import decimal_comma_axis
 
 BOXPLOT_PRS_MERGEDAT_PER_CREATEDAT_PER_MONTH_FILE = PLOTS_DIR + os.sep + 'boxplot_prs_mergedAt_per_createdAt_per_month.png'
 BOXPLOT_ISSUES_BUG_PER_CREATEDAT_PER_MONTH_FILE = PLOTS_DIR + os.sep + 'boxplot_issues_bug_per_createdAt_per_month.png'
@@ -80,7 +81,11 @@ def generate_monthly_boxplots(outliers=False):
         'prs_mergedAt_per_createdAt': BOXPLOT_PRS_MERGEDAT_PER_CREATEDAT_PER_MONTH_FILE,
         'issues_bug_per_createdAt': BOXPLOT_ISSUES_BUG_PER_CREATEDAT_PER_MONTH_FILE
     }
-    ratio_columns = ['prs_mergedAt_per_createdAt', 'issues_bug_per_createdAt']
+    # Razao para PRs integrados/criados e proporcao para issues de bug/totais.
+    relative_labels = {
+        'prs_mergedAt_per_createdAt': 'Razão',
+        'issues_bug_per_createdAt': 'Proporção'
+    }
 
     df = load_monthly_counts()
     df['MonthYear'] = df['Month'].dt.strftime('%m/%Y')
@@ -91,7 +96,7 @@ def generate_monthly_boxplots(outliers=False):
             output_file = output_file.replace('.png', '_with_outliers.png')
 
         plt.figure(figsize=(16, 8))
-        sns.boxplot(
+        ax = sns.boxplot(
             data=df,
             x='MonthYear',
             y=column,
@@ -104,8 +109,9 @@ def generate_monthly_boxplots(outliers=False):
             plt.axvline(x=labels.index(last_month) + 0.5, color='red', linestyle='--', linewidth=2)
 
         plt.xlabel('Mês')
-        if column in ratio_columns:
-            plt.ylabel('Razão')
+        if column in relative_labels:
+            plt.ylabel(relative_labels[column])
+            decimal_comma_axis(ax)
         else:
             plt.ylabel('Quantidade')
         plt.xticks(rotation=90)

@@ -1,6 +1,7 @@
 import pandas as pd
 import matplotlib.pyplot as plt
 import seaborn as sns
+from matplotlib.ticker import FuncFormatter
 
 import os
 import sys
@@ -20,6 +21,26 @@ def format_value(value):
     """
     text = f'{value:.3f}'.rstrip('0').rstrip('.')
     return text.replace('.', ',')
+
+
+def decimal_comma_axis(ax):
+    """Usa virgula decimal no eixo y, com duas casas: 0.05 -> '0,05'."""
+    ax.yaxis.set_major_formatter(FuncFormatter(lambda value, _: f'{value:.2f}'.replace('.', ',')))
+
+
+def set_ylabel(ax, input_file):
+    """Razao para PRs integrados/criados, proporcao para issues de bug/totais e quantidade para o resto.
+
+    As duas metricas relativas tambem recebem virgula decimal no eixo y.
+    """
+    if input_file == ALL_PRS_MERGEDAT_PER_CREATEDAT_PER_PERIOD_FILE:
+        ax.set_ylabel('Razão')
+        decimal_comma_axis(ax)
+    elif input_file == ALL_ISSUES_BUG_PER_CREATEDAT_PER_PERIOD_FILE:
+        ax.set_ylabel('Proporção')
+        decimal_comma_axis(ax)
+    else:
+        ax.set_ylabel('Quantidade')
 
 
 def generate_period_boxplots(outliers=False):
@@ -46,19 +67,16 @@ def generate_period_boxplots(outliers=False):
         )
 
         plt.figure(figsize=(10, 6))
-        sns.boxplot(
-            data=melted_df, 
-            x='Period', 
-            y='Count', 
-            order=labels, 
+        ax = sns.boxplot(
+            data=melted_df,
+            x='Period',
+            y='Count',
+            order=labels,
             showfliers=outliers
         )
-        
+
         plt.xlabel('Período')
-        if input_file in [ALL_ISSUES_BUG_PER_CREATEDAT_PER_PERIOD_FILE, ALL_PRS_MERGEDAT_PER_CREATEDAT_PER_PERIOD_FILE]:
-            plt.ylabel('Razão')
-        else:
-            plt.ylabel('Quantidade')
+        set_ylabel(ax, input_file)
         plt.ylim(bottom=0)
         plt.tight_layout()
         
@@ -126,10 +144,7 @@ def generate_period_boxplots_with_values():
         ax.set_xlim(-0.5, len(labels) - 0.5 + 0.45)
 
         plt.xlabel('Período')
-        if input_file in [ALL_ISSUES_BUG_PER_CREATEDAT_PER_PERIOD_FILE, ALL_PRS_MERGEDAT_PER_CREATEDAT_PER_PERIOD_FILE]:
-            plt.ylabel('Razão')
-        else:
-            plt.ylabel('Quantidade')
+        set_ylabel(ax, input_file)
         plt.ylim(bottom=0)
         plt.tight_layout()
         
