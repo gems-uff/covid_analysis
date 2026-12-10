@@ -1,43 +1,82 @@
-Esse é o TCC de Pedro Trinkenreich Henrique. O objetivo desse trabalho é identificar 5 questões:
-- RQ1: O NÚMERO DE CONTRIBUIDORES FOI ALTERADO DURANTE O PERÍODO DA PANDEMIA?
-- RQ2: A INTENÇÃO DE CONTRIBUIÇÃO FOI ALTERADA DURANTE O PERÍODO DA PANDEMIA?
-- RQ3: A CONTRIBUIÇÃO EM SI FOI ALTERADA DURANTE O PERÍODO DA PANDEMIA?
-- RQ4: A QUALIDADE DO PROJETO FOI ALTERADA DURANTE O PERÍODO DA PANDEMIA?
-- RQ5: A DEMANDA DOS PROJETOS FOI ALTERADA DURANTE O PERÍODO DA PANDEMIA?
+# covid_analysis
 
-Para isso, criei esse projeto que faz 3 coisas:
-1. Minera repositórios para coletar um corpus que satisfaz minhas questões de pesquisa
-2. Analisa o resultado da mineração para entender o que ocorreu
-3. Gera gráficos para visualizar o que ocorreu
+Scripts, dados e notebooks do TCC "Analisando as atividades colaborativas em projetos de software de código aberto diante da pandemia e da popularização dos LLMs" (Pedro Trinkenreich Henrique, Ciência da Computação, UFF).
 
-Os scripts ficam em src, separados por categoria:
-- src/collection - coleta e seleção do corpus
-- src/processing - montagem das planilhas de análise
-- src/plots - gráficos
-- src/bots - participação de contas automatizadas e validação da classificação
+O estudo minera 64 repositórios populares do GitHub em três períodos de 24 meses:
+- Pré: 03/2018 a 02/2020
+- Durante: 03/2020 a 02/2022
+- Pós: 03/2023 a 02/2025
 
-Todos os scripts devem ser executados a partir da raiz do repositório como módulos, por exemplo: python -m src.collection.collect
+Questões de pesquisa:
+- RQ1: A quantidade de novos contribuidores mudou diante da pandemia e/ou da popularização dos LLMs?
+- RQ2: A intenção de contribuição e/ou as contribuições integradas (merged) mudaram diante da pandemia e/ou da popularização dos LLMs?
+- RQ3: A demanda e/ou a quantidade de bugs dos projetos mudaram diante da pandemia e/ou da popularização dos LLMs?
 
-A ordem de execução é a seguinte:
-1. src/collection/collect.py - Coleta todos os repositórios que satisfazem alguns dos filtros de seleção de corpus
-2. src/collection/filter_by_commits_prs_issues.py - Adiciona à filtragem número de commits, prs e issues
-3. src/collection/filter_by_sample_size.py - Seleciona apenas 64 repositórios, baseado na conta de sample size
-4. src/collection/filter_by_authors_and_get_xlsx_commits.py - Adiciona o filtro de número de contribuidores e gera um excel com todos os commits para cada repositório. Clona localmente cada repositório e remove o clone após gerar o excel
-5. src/collection/get_xlsx_prs_github.py e src/collection/get_xlsx_issues_github.py - Gera um excel com as respectivas métricas de cada arquivo para cada repositório, pegando os dados da API V4 do GitHub
-6. src/processing/create_xlsx_all_createdAt.py, src/processing/create_xlsx_all_mergedAt.py e src/processing/create_xlsx_issues_bug.py - Gera um excel com as respectivas métricas de cada arquivo com todos os itens de todos os repositórios que estão presentes no período analisado
-7. src/processing/create_json_commits.py e src/processing/create_json_prs_issues.py - Criam um json com os dados crus para serem utilizados para a criação da planilha que será utilizada para a análise dos resultados
-8. src/processing/create_xlsx_to_analysis.py - Cria as planilhas que serão lidas pelos notebook
-9. notebooks - Executar os notebooks para saber as respostas para as questões:
-    - RQ1: new_authors.ipynb
-    - RQ2: prs_createdAt.ipynb
-    - RQ3: prs_mergedAt.ipynb
-    - RQ4: issues_createdAt.ipynb
-    - RQ5: issues_bug.ipynb
+## Requisitos
 
-Para a participação de contas automatizadas, a ordem de execução é:
-1. src/bots/list_bot_candidates.py - Consulta na API V4 do GitHub o tipo de cada autor de pull requests e issues dos períodos analisados e lista as contas do tipo Bot
-2. src/bots/count_bots_per_period.py - Calcula, por artefato e por período, o percentual criado por contas automatizadas
-3. src/bots/sample_bot_validation.py - Sorteia as amostras para a validação manual e gera a planilha de rotulação
-4. src/bots/evaluate_bot_validation.py - Compara a rotulação manual com a classificação e calcula acurácia, precisão e recall
+- Python 3.12 ou mais recente
+- Pacotes: `pip install pandas openpyxl numpy requests GitPython matplotlib seaborn scipy pingouin jupyter`
+- Variável de ambiente `GITHUB_TOKEN`, necessária só para a coleta e para `src/bots/list_bot_candidates.py`
 
-TO DO: O que precisa ser feito para o projeto funcionar
+Todos os scripts são executados a partir da raiz do repositório como módulos, por exemplo `python -m src.plots.plot`.
+
+## Reproduzir os resultados do artigo
+
+Os arquivos publicados em `resources/` bastam para refazer os testes estatísticos e os gráficos, sem coletar nada de novo.
+
+| RQ | Métrica | Notebook |
+|---|---|---|
+| RQ1 | Novos contribuidores | `new_authors.ipynb` |
+| RQ2 | PRs criados | `prs_createdAt.ipynb` |
+| RQ2 | PRs integrados | `prs_mergedAt.ipynb` |
+| RQ2 | Razão de PRs integrados sobre PRs criados | `prs_mergedAt_per_createdAt.ipynb` |
+| RQ3 | Issues totais | `issues_createdAt.ipynb` |
+| RQ3 | Issues de bug | `issues_bug.ipynb` |
+| RQ3 | Proporção de issues de bug | `issues_bug_per_createdAt.ipynb` |
+
+Gráficos, salvos em `resources/plots`:
+- `python -m src.plots.plot` gera os boxplots por período
+- `python -m src.plots.plot_monthly` gera os boxplots mensais
+
+Validação das contas automatizadas:
+- `python -m src.bots.evaluate_bot_validation` recalcula a validação a partir da amostra e dos rótulos publicados
+
+## Dados publicados
+
+| Pasta | Conteúdo |
+|---|---|
+| `resources/collection` | Corpus em cada etapa: `all_projects.xlsx` (2.303), `filtered_by_commits_prs_issues.xlsx` (974) e `filtered_by_sample_size.xlsx` (lista dos 64 analisados) |
+| `resources/processing` | Planilhas por período lidas pelos notebooks e pelos gráficos |
+| `resources/repos` | Contagens mensais de cada repositório em JSON |
+| `resources/bots` | Contas do tipo Bot, participação por período, amostra, rótulos e resultado da validação |
+
+Os dados brutos de commits, PRs e issues não foram publicados porque contêm nomes, e-mails e logins dos autores.
+
+## Executar a cadeia completa
+
+A coleta depende da API do GitHub, que muda com o tempo. Executá-la de novo não retorna os mesmos repositórios nem as mesmas contagens. Além disso, o passo 3 sorteia uma nova amostra e sobrescreve a lista dos 64.
+
+Coleta (`main.py` executa os passos 1 a 5 em sequência):
+1. `src.collection.collect` busca os repositórios com pelo menos 5.000 estrelas, criados até 01/03/2016, com push nos últimos 90 dias, sem forks e não arquivados
+2. `src.collection.filter_by_commits_prs_issues` mantém os que têm pelo menos 1.000 commits, 1.000 PRs e 1.000 issues
+3. `src.collection.filter_by_sample_size` sorteia a amostra de 64
+4. `src.collection.filter_by_authors_and_get_xlsx_commits` clona cada repositório, confere se tem pelo menos 10 contribuidores e gera a planilha de commits
+5. `src.collection.get_xlsx_prs_github` e `src.collection.get_xlsx_issues_github` geram as planilhas de PRs e de issues pela API GraphQL
+
+Auxiliares da coleta:
+- `src.collection.trade_repo_per_new_one` troca um repositório da amostra por outro sorteado
+- `src.collection.verify_all_files_were_created` confere se todos os arquivos foram gerados
+
+Processamento, nesta ordem:
+1. `src.processing.create_xlsx_all_createdAt`
+2. `src.processing.create_xlsx_all_mergedAt`
+3. `src.processing.create_xlsx_issues_bug`, que lê a saída do passo 1
+4. `src.processing.create_json_commits` e `src.processing.create_json_prs_issues`
+5. `src.processing.create_xlsx_to_analysis`
+
+Contas automatizadas, depois do processamento:
+1. `src.bots.list_bot_candidates`
+2. `src.bots.count_bots_per_period`
+3. `src.bots.sample_bot_validation`
+4. Rotular manualmente `bot_validation_labels.xlsx`
+5. `src.bots.evaluate_bot_validation`
