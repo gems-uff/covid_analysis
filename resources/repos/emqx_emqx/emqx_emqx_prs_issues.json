@@ -1,0 +1,528 @@
+{
+    "metrics_per_period": {
+        "03/2018-02/2020": {
+            "issues_createdAt": 962,
+            "issues_bug": 208,
+            "prs_createdAt": 797,
+            "prs_mergedAt": 716
+        },
+        "03/2020-02/2022": {
+            "issues_createdAt": 1011,
+            "issues_bug": 209,
+            "prs_createdAt": 2593,
+            "prs_mergedAt": 2291
+        },
+        "03/2023-02/2025": {
+            "issues_createdAt": 579,
+            "issues_bug": 110,
+            "prs_createdAt": 3835,
+            "prs_mergedAt": 3334
+        }
+    },
+    "metrics_per_month": [
+        {
+            "month": "2018-03",
+            "issues_createdAt": 24,
+            "issues_bug": 5,
+            "prs_createdAt": 8,
+            "prs_mergedAt": 5
+        },
+        {
+            "month": "2018-04",
+            "issues_createdAt": 26,
+            "issues_bug": 4,
+            "prs_createdAt": 7,
+            "prs_mergedAt": 8
+        },
+        {
+            "month": "2018-05",
+            "issues_createdAt": 30,
+            "issues_bug": 2,
+            "prs_createdAt": 5,
+            "prs_mergedAt": 4
+        },
+        {
+            "month": "2018-06",
+            "issues_createdAt": 30,
+            "issues_bug": 5,
+            "prs_createdAt": 11,
+            "prs_mergedAt": 5
+        },
+        {
+            "month": "2018-07",
+            "issues_createdAt": 39,
+            "issues_bug": 5,
+            "prs_createdAt": 10,
+            "prs_mergedAt": 8
+        },
+        {
+            "month": "2018-08",
+            "issues_createdAt": 34,
+            "issues_bug": 5,
+            "prs_createdAt": 37,
+            "prs_mergedAt": 32
+        },
+        {
+            "month": "2018-09",
+            "issues_createdAt": 43,
+            "issues_bug": 11,
+            "prs_createdAt": 57,
+            "prs_mergedAt": 49
+        },
+        {
+            "month": "2018-10",
+            "issues_createdAt": 38,
+            "issues_bug": 10,
+            "prs_createdAt": 23,
+            "prs_mergedAt": 18
+        },
+        {
+            "month": "2018-11",
+            "issues_createdAt": 33,
+            "issues_bug": 4,
+            "prs_createdAt": 41,
+            "prs_mergedAt": 38
+        },
+        {
+            "month": "2018-12",
+            "issues_createdAt": 36,
+            "issues_bug": 9,
+            "prs_createdAt": 66,
+            "prs_mergedAt": 58
+        },
+        {
+            "month": "2019-01",
+            "issues_createdAt": 45,
+            "issues_bug": 7,
+            "prs_createdAt": 40,
+            "prs_mergedAt": 36
+        },
+        {
+            "month": "2019-02",
+            "issues_createdAt": 46,
+            "issues_bug": 9,
+            "prs_createdAt": 29,
+            "prs_mergedAt": 28
+        },
+        {
+            "month": "2019-03",
+            "issues_createdAt": 52,
+            "issues_bug": 15,
+            "prs_createdAt": 59,
+            "prs_mergedAt": 52
+        },
+        {
+            "month": "2019-04",
+            "issues_createdAt": 72,
+            "issues_bug": 23,
+            "prs_createdAt": 41,
+            "prs_mergedAt": 35
+        },
+        {
+            "month": "2019-05",
+            "issues_createdAt": 50,
+            "issues_bug": 8,
+            "prs_createdAt": 38,
+            "prs_mergedAt": 32
+        },
+        {
+            "month": "2019-06",
+            "issues_createdAt": 34,
+            "issues_bug": 7,
+            "prs_createdAt": 39,
+            "prs_mergedAt": 37
+        },
+        {
+            "month": "2019-07",
+            "issues_createdAt": 36,
+            "issues_bug": 9,
+            "prs_createdAt": 41,
+            "prs_mergedAt": 32
+        },
+        {
+            "month": "2019-08",
+            "issues_createdAt": 39,
+            "issues_bug": 8,
+            "prs_createdAt": 83,
+            "prs_mergedAt": 80
+        },
+        {
+            "month": "2019-09",
+            "issues_createdAt": 59,
+            "issues_bug": 13,
+            "prs_createdAt": 29,
+            "prs_mergedAt": 34
+        },
+        {
+            "month": "2019-10",
+            "issues_createdAt": 46,
+            "issues_bug": 13,
+            "prs_createdAt": 11,
+            "prs_mergedAt": 8
+        },
+        {
+            "month": "2019-11",
+            "issues_createdAt": 38,
+            "issues_bug": 6,
+            "prs_createdAt": 22,
+            "prs_mergedAt": 23
+        },
+        {
+            "month": "2019-12",
+            "issues_createdAt": 37,
+            "issues_bug": 10,
+            "prs_createdAt": 42,
+            "prs_mergedAt": 41
+        },
+        {
+            "month": "2020-01",
+            "issues_createdAt": 37,
+            "issues_bug": 10,
+            "prs_createdAt": 43,
+            "prs_mergedAt": 41
+        },
+        {
+            "month": "2020-02",
+            "issues_createdAt": 38,
+            "issues_bug": 10,
+            "prs_createdAt": 15,
+            "prs_mergedAt": 12
+        },
+        {
+            "month": "2020-03",
+            "issues_createdAt": 54,
+            "issues_bug": 12,
+            "prs_createdAt": 28,
+            "prs_mergedAt": 29
+        },
+        {
+            "month": "2020-04",
+            "issues_createdAt": 47,
+            "issues_bug": 10,
+            "prs_createdAt": 23,
+            "prs_mergedAt": 23
+        },
+        {
+            "month": "2020-05",
+            "issues_createdAt": 50,
+            "issues_bug": 8,
+            "prs_createdAt": 19,
+            "prs_mergedAt": 16
+        },
+        {
+            "month": "2020-06",
+            "issues_createdAt": 45,
+            "issues_bug": 12,
+            "prs_createdAt": 17,
+            "prs_mergedAt": 15
+        },
+        {
+            "month": "2020-07",
+            "issues_createdAt": 59,
+            "issues_bug": 8,
+            "prs_createdAt": 17,
+            "prs_mergedAt": 17
+        },
+        {
+            "month": "2020-08",
+            "issues_createdAt": 37,
+            "issues_bug": 7,
+            "prs_createdAt": 24,
+            "prs_mergedAt": 22
+        },
+        {
+            "month": "2020-09",
+            "issues_createdAt": 34,
+            "issues_bug": 3,
+            "prs_createdAt": 21,
+            "prs_mergedAt": 15
+        },
+        {
+            "month": "2020-10",
+            "issues_createdAt": 34,
+            "issues_bug": 6,
+            "prs_createdAt": 17,
+            "prs_mergedAt": 10
+        },
+        {
+            "month": "2020-11",
+            "issues_createdAt": 34,
+            "issues_bug": 10,
+            "prs_createdAt": 19,
+            "prs_mergedAt": 16
+        },
+        {
+            "month": "2020-12",
+            "issues_createdAt": 44,
+            "issues_bug": 12,
+            "prs_createdAt": 74,
+            "prs_mergedAt": 66
+        },
+        {
+            "month": "2021-01",
+            "issues_createdAt": 35,
+            "issues_bug": 5,
+            "prs_createdAt": 107,
+            "prs_mergedAt": 90
+        },
+        {
+            "month": "2021-02",
+            "issues_createdAt": 48,
+            "issues_bug": 9,
+            "prs_createdAt": 78,
+            "prs_mergedAt": 64
+        },
+        {
+            "month": "2021-03",
+            "issues_createdAt": 36,
+            "issues_bug": 7,
+            "prs_createdAt": 160,
+            "prs_mergedAt": 145
+        },
+        {
+            "month": "2021-04",
+            "issues_createdAt": 56,
+            "issues_bug": 6,
+            "prs_createdAt": 168,
+            "prs_mergedAt": 151
+        },
+        {
+            "month": "2021-05",
+            "issues_createdAt": 40,
+            "issues_bug": 11,
+            "prs_createdAt": 125,
+            "prs_mergedAt": 97
+        },
+        {
+            "month": "2021-06",
+            "issues_createdAt": 62,
+            "issues_bug": 15,
+            "prs_createdAt": 160,
+            "prs_mergedAt": 142
+        },
+        {
+            "month": "2021-07",
+            "issues_createdAt": 41,
+            "issues_bug": 11,
+            "prs_createdAt": 169,
+            "prs_mergedAt": 151
+        },
+        {
+            "month": "2021-08",
+            "issues_createdAt": 38,
+            "issues_bug": 7,
+            "prs_createdAt": 181,
+            "prs_mergedAt": 157
+        },
+        {
+            "month": "2021-09",
+            "issues_createdAt": 41,
+            "issues_bug": 10,
+            "prs_createdAt": 175,
+            "prs_mergedAt": 165
+        },
+        {
+            "month": "2021-10",
+            "issues_createdAt": 42,
+            "issues_bug": 14,
+            "prs_createdAt": 117,
+            "prs_mergedAt": 97
+        },
+        {
+            "month": "2021-11",
+            "issues_createdAt": 34,
+            "issues_bug": 5,
+            "prs_createdAt": 239,
+            "prs_mergedAt": 200
+        },
+        {
+            "month": "2021-12",
+            "issues_createdAt": 41,
+            "issues_bug": 12,
+            "prs_createdAt": 201,
+            "prs_mergedAt": 180
+        },
+        {
+            "month": "2022-01",
+            "issues_createdAt": 38,
+            "issues_bug": 7,
+            "prs_createdAt": 239,
+            "prs_mergedAt": 228
+        },
+        {
+            "month": "2022-02",
+            "issues_createdAt": 21,
+            "issues_bug": 2,
+            "prs_createdAt": 215,
+            "prs_mergedAt": 195
+        },
+        {
+            "month": "2023-03",
+            "issues_createdAt": 40,
+            "issues_bug": 7,
+            "prs_createdAt": 212,
+            "prs_mergedAt": 185
+        },
+        {
+            "month": "2023-04",
+            "issues_createdAt": 35,
+            "issues_bug": 9,
+            "prs_createdAt": 204,
+            "prs_mergedAt": 175
+        },
+        {
+            "month": "2023-05",
+            "issues_createdAt": 39,
+            "issues_bug": 8,
+            "prs_createdAt": 272,
+            "prs_mergedAt": 254
+        },
+        {
+            "month": "2023-06",
+            "issues_createdAt": 32,
+            "issues_bug": 5,
+            "prs_createdAt": 225,
+            "prs_mergedAt": 211
+        },
+        {
+            "month": "2023-07",
+            "issues_createdAt": 29,
+            "issues_bug": 3,
+            "prs_createdAt": 155,
+            "prs_mergedAt": 142
+        },
+        {
+            "month": "2023-08",
+            "issues_createdAt": 31,
+            "issues_bug": 9,
+            "prs_createdAt": 139,
+            "prs_mergedAt": 124
+        },
+        {
+            "month": "2023-09",
+            "issues_createdAt": 22,
+            "issues_bug": 5,
+            "prs_createdAt": 124,
+            "prs_mergedAt": 112
+        },
+        {
+            "month": "2023-10",
+            "issues_createdAt": 24,
+            "issues_bug": 6,
+            "prs_createdAt": 110,
+            "prs_mergedAt": 99
+        },
+        {
+            "month": "2023-11",
+            "issues_createdAt": 20,
+            "issues_bug": 4,
+            "prs_createdAt": 182,
+            "prs_mergedAt": 161
+        },
+        {
+            "month": "2023-12",
+            "issues_createdAt": 17,
+            "issues_bug": 4,
+            "prs_createdAt": 153,
+            "prs_mergedAt": 142
+        },
+        {
+            "month": "2024-01",
+            "issues_createdAt": 28,
+            "issues_bug": 7,
+            "prs_createdAt": 160,
+            "prs_mergedAt": 138
+        },
+        {
+            "month": "2024-02",
+            "issues_createdAt": 26,
+            "issues_bug": 5,
+            "prs_createdAt": 132,
+            "prs_mergedAt": 126
+        },
+        {
+            "month": "2024-03",
+            "issues_createdAt": 16,
+            "issues_bug": 4,
+            "prs_createdAt": 169,
+            "prs_mergedAt": 150
+        },
+        {
+            "month": "2024-04",
+            "issues_createdAt": 26,
+            "issues_bug": 6,
+            "prs_createdAt": 108,
+            "prs_mergedAt": 88
+        },
+        {
+            "month": "2024-05",
+            "issues_createdAt": 13,
+            "issues_bug": 4,
+            "prs_createdAt": 174,
+            "prs_mergedAt": 151
+        },
+        {
+            "month": "2024-06",
+            "issues_createdAt": 26,
+            "issues_bug": 4,
+            "prs_createdAt": 160,
+            "prs_mergedAt": 130
+        },
+        {
+            "month": "2024-07",
+            "issues_createdAt": 27,
+            "issues_bug": 2,
+            "prs_createdAt": 142,
+            "prs_mergedAt": 117
+        },
+        {
+            "month": "2024-08",
+            "issues_createdAt": 14,
+            "issues_bug": 3,
+            "prs_createdAt": 150,
+            "prs_mergedAt": 135
+        },
+        {
+            "month": "2024-09",
+            "issues_createdAt": 21,
+            "issues_bug": 2,
+            "prs_createdAt": 136,
+            "prs_mergedAt": 104
+        },
+        {
+            "month": "2024-10",
+            "issues_createdAt": 16,
+            "issues_bug": 1,
+            "prs_createdAt": 187,
+            "prs_mergedAt": 148
+        },
+        {
+            "month": "2024-11",
+            "issues_createdAt": 16,
+            "issues_bug": 3,
+            "prs_createdAt": 154,
+            "prs_mergedAt": 123
+        },
+        {
+            "month": "2024-12",
+            "issues_createdAt": 20,
+            "issues_bug": 4,
+            "prs_createdAt": 135,
+            "prs_mergedAt": 100
+        },
+        {
+            "month": "2025-01",
+            "issues_createdAt": 27,
+            "issues_bug": 3,
+            "prs_createdAt": 106,
+            "prs_mergedAt": 88
+        },
+        {
+            "month": "2025-02",
+            "issues_createdAt": 14,
+            "issues_bug": 2,
+            "prs_createdAt": 146,
+            "prs_mergedAt": 131
+        }
+    ]
+}
